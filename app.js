@@ -23,7 +23,7 @@ function render(){
   add(more,'p',x.license);add(more,'code','SHA-256 '+x.sha256);
   const size=x.bytes<1000?x.bytes+' B':x.bytes<1e6?Math.ceil(x.bytes/1000)+' KB':(x.bytes/1e6).toFixed(1)+' MB';
   const a=add(card,'a','Download ↓ · '+size);
-  a.href='./'+x.file;a.download=x.file.split('/').pop();a.className='download';
+  a.href='./'+x.file+'?v='+x.sha256.slice(0,12);a.download=x.file.split('/').pop();a.className='download';
   a.setAttribute('aria-label','Download '+x.title+' · '+size);
  }
 }
@@ -33,7 +33,7 @@ for(const b of document.querySelectorAll('button'))b.onclick=()=>{
  search.value='';search.placeholder='Search '+kinds[kind];render();
 };
 search.oninput=render;
-fetch('./catalog.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+fetch('./catalog.json?release=400c2',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  if(data.schemaVersion!==1||!Array.isArray(data.items)||!data.items.every(x=>Object.hasOwn(kinds,x.type)&&x.file.startsWith('packages/'+kinds[x.type]+'/')&&/^packages\/[a-z]+\/[A-Za-z0-9][\w.-]*$/.test(x.file)&&/^[a-f0-9]{64}$/.test(x.sha256)))throw Error();
  all=data.items;render();
 }).catch(()=>{info.textContent='Catalogue unavailable. Check your connection and reload.'});
