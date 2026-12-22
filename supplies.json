@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": "beacon-drift",
+    "type": "expedition",
+    "title": "Beacon Drift",
+    "description": "Track a drifting signal, budget fuel and bring the crew home. Explore three planets with six lessons per edition and three games. Requires Atlas Cosmosis 4.0 or later.",
+    "version": "4.0.0",
+    "license": "Personal use in Atlas Cosmosis",
+    "file": "packages/expeditions/Beacon.zip"
+  },
+  {
+    "id": "low-orbit",
+    "type": "music",
+    "title": "Low Orbit",
+    "description": "A quiet 48-second instrumental with soft synth chords and a slow, repeating melody.",
+    "version": "1.0",
+    "license": "Personal use in Atlas Cosmosis",
+    "file": "packages/music/LowOrbit.atlasradio"
+  },
+  {
+    "id": "tidal-night",
+    "type": "theme",
+    "title": "Tidal Night",
+    "description": "Deep blue panels, sea-glass accents and warm gold highlights for evening study.",
+    "version": "1.0",
+    "license": "Personal use in Atlas Cosmosis",
+    "file": "packages/themes/Tidal.atlastheme"
+  }
+]

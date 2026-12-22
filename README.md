@@ -30,6 +30,7 @@ catalogue. They do not independently authenticate the publisher.
   version 1, id, name, scheme (dark or light), and eight hex colour tokens.
   The updated starter validates contrast before accepting a theme.
 
-No example packs are published. Add your own reviewed packages. GitHub Pages
+The opening catalogue includes Beacon Drift, Low Orbit and Tidal Night. GitHub Pages
 has hosting and bandwidth limits. For large libraries, use a separate
 distribution plan before publishing large files.
+

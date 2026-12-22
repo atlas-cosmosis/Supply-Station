@@ -2,24 +2,24 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark light">
-<title>Supply Station | Atlas Cosmosis</title>
-<link rel="stylesheet" href="style.css">
-</head>
+<meta name="theme-color" content="#090f21">
+<title>Expeditions · Atlas Cosmosis</title>
+<link rel="icon" href="orbit.svg"><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script></head>
 <body>
-<header><a class="brand" href="./">◉ Atlas Cosmosis</a><a href="https://atlas-cosmosis.github.io/Expedition-Creator/">Expedition Creator</a></header>
+<header><a href="./" class="logo"><img src="orbit.svg" width="38" height="38" alt="">Atlas Cosmosis</a>
+<a href="https://atlas-cosmosis.github.io/Expedition-Creator/">Expedition Creator ↗</a></header>
 <main>
-<section class="hero"><p class="eyebrow">Atlas Cosmosis</p><h1>Supply Station</h1>
-<p>Explore downloadable expeditions, music packs and colour themes for your Atlas Cosmosis library.</p>
-<p>Download a pack here and install it in Supply Station inside Atlas Cosmosis. Once installed, you can use it offline.</p></section>
-<section aria-labelledby="catalog-title"><h2 id="catalog-title">Available supplies</h2>
-<div class="filters" role="group" aria-label="Filter supplies">
-<button data-type="all" aria-pressed="true">All</button><button data-type="expedition" aria-pressed="false">Expeditions</button><button data-type="music" aria-pressed="false">Music</button><button data-type="theme" aria-pressed="false">Themes</button></div>
-<p id="status" role="status">Loading the catalogue…</p><div id="items" class="items"></div>
-</section>
-<section><h2>Install a supply</h2><ol><li>Download the pack you want.</li><li>Open Atlas Cosmosis and go to Supply Station.</li><li>Choose the matching install option and select the downloaded file.</li></ol>
-<p>In the updated starter, you can also browse and install published supplies directly from Supply Station. Keep a backup of important packs in case your browser storage is cleared.</p></section>
-</main>
-<footer>Atlas Cosmosis · Supply Station</footer>
-<script src="app.js" defer></script>
+<section class="hero"><div><small>SUPPLY STATION</small><h1>Expeditions</h1>
+<p>Choose a new mission for Cosmos. Download a pack, install it in Atlas Cosmosis and explore offline.</p>
+<a href="#install">How to install ↓</a></div>
+<div class="sky" aria-hidden="true"><img src="cosmos.webp" alt=""><img src="expedition.webp" alt=""></div></section>
+<nav aria-label="Pack type"><button data-kind="expedition" aria-pressed="true">Expeditions</button><button data-kind="music" aria-pressed="false">Music</button><button data-kind="theme" aria-pressed="false">Themes</button>
+<input type="search" aria-label="Search this category" placeholder="Search expeditions"></nav>
+<div id="status" role="status">Loading the catalogue…</div><noscript>Enable JavaScript to view downloads.</noscript>
+<div id="list"></div>
+<section id="install"><h2>How to install</h2><ol><li>Download a pack and keep the file intact.</li><li>Open <strong>Supply Station</strong> in Atlas Cosmosis.</li><li>Choose the install option for your pack and select the file.</li></ol>
+<p>Already in Atlas? Choose <strong>Browse online supplies</strong> to download and install directly. Keep a backup in case your browser clears its storage.</p>
+<p>Atlas Cosmosis 4.0 is in private testing. These packs require a compatible copy of the app.</p></section>
+</main><footer>Atlas Cosmosis · Supply Station<a href="https://github.com/atlas-cosmosis/Supply-Station">GitHub ↗</a></footer>
 </body></html>

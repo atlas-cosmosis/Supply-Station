@@ -1,4 +1,38 @@
 {
   "schemaVersion": 1,
-  "items": []
+  "items": [
+    {
+      "id": "beacon-drift",
+      "type": "expedition",
+      "title": "Beacon Drift",
+      "description": "Track a drifting signal, budget fuel and bring the crew home. Explore three planets with six lessons per edition and three games. Requires Atlas Cosmosis 4.0 or later.",
+      "version": "4.0.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/expeditions/Beacon.zip",
+      "bytes": 967236,
+      "sha256": "e490b735d61e8f6f53b5de8d25743ae47cfdbe8179992ee855eeea89801d6547"
+    },
+    {
+      "id": "low-orbit",
+      "type": "music",
+      "title": "Low Orbit",
+      "description": "A quiet 48-second instrumental with soft synth chords and a slow, repeating melody.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/music/LowOrbit.atlasradio",
+      "bytes": 82440,
+      "sha256": "0a9c7bf1fbc1a497a288e2c349751afff6d4e691114f68ec1ddbc272a5664db8"
+    },
+    {
+      "id": "tidal-night",
+      "type": "theme",
+      "title": "Tidal Night",
+      "description": "Deep blue panels, sea-glass accents and warm gold highlights for evening study.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/themes/Tidal.atlastheme",
+      "bytes": 214,
+      "sha256": "d5d3279d13d9fca7000247a9f2e28fd823ab8f170d5c16c63ddb9f28854399ec"
+    }
+  ]
 }
