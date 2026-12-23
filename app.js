@@ -1,6 +1,21 @@
 'use strict';
 const list=document.querySelector('#list'),search=document.querySelector('input'),info=document.querySelector('#status');
 const kinds={expedition:'expeditions',music:'music',theme:'themes'};
+const labels={expedition:'expeditions',music:'Cosmic Radio packs',theme:'themes'};
+const hex6=/^#[0-9a-f]{6}$/i;
+const layouts=new Set(['orbit','dusk','horizon']);
+const themeSkies=new Set(['neon','binary','drift','prism','black','chart','moss','tidal','nebula']);
+const themePresets=new Map([
+ ['bi-nary-star',{tokens:['#0e102b','#1c163d','#291e52','#f7f2ff','#d1c1e8','#7d4b94','#f55ca8','#6ea8ff'],ribbon:['#d60270','#9b4f96','#0038a8'],sky:'binary'}],
+ ['event-horizon',{tokens:['#000000','#080a0f','#11151f','#f0f4ff','#a9b6cc','#2e3a4d','#7dd3fc','#fbbf24'],ribbon:['#1e293b','#7dd3fc','#818cf8'],sky:'black'}],
+ ['mossy-moonbase',{tokens:['#0a1714','#122620','#1b362e','#eef7f2','#b2cfc2','#3f6b5c','#6ee7b7','#fde047'],ribbon:['#2d6a4f','#6ee7b7','#fde047'],sky:'moss'}],
+ ['pan-galactic-drift',{tokens:['#0b1526','#13233d','#1c3254','#f4fbff','#b8d4e8','#2e7da8','#ff5ca8','#ffd84d'],ribbon:['#ff218c','#ffd800','#21b1ff'],sky:'drift'}],
+ ['prism-nebula',{tokens:['#110f1d','#1c1930','#282342','#fbf8ff','#c9c2df','#62568a','#5ce1e6','#ffd166'],ribbon:['#e40303','#ff8c00','#ffed00','#008026','#24408e','#732982'],sky:'prism'}],
+ ['solar-parchment',{tokens:['#fbf6ec','#fffdf8','#f2e8d5','#231b12','#5c4b37','#b89f80','#b54f06','#1d4ed8'],ribbon:['#b54f06','#e09f3e','#1d4ed8'],sky:'chart'}],
+ ['synthwave-supernova',{tokens:['#080416','#130b2b','#1e1342','#f3f7ff','#b7c3eb','#5b3296','#00f5d4','#ff2e97'],ribbon:['#ff2e97','#9d4edd','#00f5d4'],sky:'neon'}],
+ ['tidal-night',{tokens:['#101829','#142137','#1c2d45','#edf6fc','#b7cadb','#435b73','#99e2df','#ffe08a'],ribbon:['#437be0','#78e3cc','#ffe08a'],sky:'tidal'}]
+]);
+const themeFallback=Object.freeze({tokens:['#11192b','#1a253d','#253452','#eef4fb','#b4c4d8','#4b607a','#7fa6c9','#d4e3f2'],ribbon:['#4b607a','#7fa6c9','#d4e3f2'],sky:'nebula'});
 let all,kind='expedition';
 function add(parent,tag,text){
  const el=document.createElement(tag);
@@ -8,16 +23,64 @@ function add(parent,tag,text){
  parent.append(el);
  return el;
 }
+function themeSpec(x){
+ const pv=x?.preview;
+ if(pv&&Array.isArray(pv.tokens)&&pv.tokens.length===8&&pv.tokens.every(c=>hex6.test(c))){
+  const r=Array.isArray(pv.ribbon)&&pv.ribbon.length>=2&&pv.ribbon.length<=6&&pv.ribbon.every(c=>hex6.test(c))?pv.ribbon:[pv.tokens[6],pv.tokens[7]];
+  const sky=typeof pv.sky==='string'&&themeSkies.has(pv.sky)?pv.sky:x.id==='event-horizon'?'black':x.id==='solar-parchment'?'chart':'nebula';
+  return {tokens:pv.tokens,ribbon:r,sky};
+ }
+ return themePresets.get(x?.id)||themeFallback;
+}
+function thumb(x){
+ if(x.type==='theme'){
+  const spec=themeSpec(x),t=spec.tokens,r=spec.ribbon;
+  const tile=document.createElement('span');
+  tile.className='skySample hubThumb';
+  tile.dataset.skyPreview=spec.sky;
+  tile.setAttribute('aria-hidden','true');
+  tile.style.setProperty('--night',t[0]);
+  tile.style.setProperty('--beam',t[6]);
+  tile.style.setProperty('--dot',t[7]);
+  tile.style.setProperty('--ring',t[5]);
+  tile.style.setProperty('--stripe','linear-gradient(90deg,'+r.join(',')+')');
+  tile.append(document.createElement('i'),document.createElement('b'),document.createElement('em'));
+  return tile;
+ }
+ if(x.type==='music'){
+  const p=x.preview||{};
+  const layout=layouts.has(p.layout)?p.layout:'orbit';
+  const tile=document.createElement('span');
+  tile.className='radioArt '+layout+' hubThumb';
+  tile.setAttribute('aria-hidden','true');
+  tile.style.setProperty('--night',hex6.test(p.base||'')?p.base:'#1c2848');
+  tile.style.setProperty('--beam',hex6.test(p.light||'')?p.light:'#8ee7e2');
+  const icon=document.createElement('img');
+  icon.src='radio.svg';icon.alt='';
+  tile.append(icon);
+  return tile;
+ }
+ const wrap=document.createElement('span');
+ wrap.className='expThumb hubThumb';
+ wrap.setAttribute('aria-hidden','true');
+ const img=document.createElement('img');
+ img.src=x.id==='beacon-drift'?'beacon.svg':kind+'.webp';
+ img.alt='';
+ wrap.append(img);
+ return wrap;
+}
 function render(){
  if(!all)return;
  list.replaceChildren();
- const matches=all.filter(x=>x.type===kind&&(x.title+' '+x.description).toLowerCase().includes(search.value.trim().toLowerCase()));
- info.textContent=matches.length?matches.length+' pack'+(matches.length===1?'':'s')+' available':search.value?'No matches. Try a different search.':'No packs in this category yet.';
+ const q=search.value.trim().toLowerCase();
+ const matches=all.filter(x=>x.type===kind&&((x.title+' '+x.description).toLowerCase().includes(q)));
+ info.textContent=matches.length?matches.length+' pack'+(matches.length===1?'':'s')+' available':q?'No matches. Try a different search.':'No packs in this category yet.';
  for(const x of matches){
-  const card=add(list,'article'),img=add(card,'img');
-  img.src=kind+'.webp';img.alt='';
+  const card=add(list,'article');
+  card.append(thumb(x));
   const detail=add(card,'div');
-  add(detail,'small',kind.toUpperCase()+'   ·   V'+x.version);
+  const tag=x.type==='music'?'COSMIC RADIO':x.type.toUpperCase();
+  add(detail,'small',tag+'   ·   V'+x.version);
   add(detail,'h2',x.title);add(detail,'p',x.description);
   const more=add(detail,'details');add(more,'summary','Licence and checksum');
   add(more,'p',x.license);add(more,'code','SHA-256 '+x.sha256);
@@ -30,10 +93,10 @@ function render(){
 for(const b of document.querySelectorAll('button'))b.onclick=()=>{
  kind=b.dataset.kind;
  for(const other of document.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));
- search.value='';search.placeholder='Search '+kinds[kind];render();
+ search.value='';search.placeholder='Search '+labels[kind];render();
 };
 search.oninput=render;
-fetch('./catalog.json?release=400c2',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+fetch('./catalog.json?release=400c7',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  if(data.schemaVersion!==1||!Array.isArray(data.items)||!data.items.every(x=>Object.hasOwn(kinds,x.type)&&x.file.startsWith('packages/'+kinds[x.type]+'/')&&/^packages\/[a-z]+\/[A-Za-z0-9][\w.-]*$/.test(x.file)&&/^[a-f0-9]{64}$/.test(x.sha256)))throw Error();
  all=data.items;render();
 }).catch(()=>{info.textContent='Catalogue unavailable. Check your connection and reload.'});

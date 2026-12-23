@@ -1,5 +1,6 @@
 """Build the static Supply Station catalogue from reviewed local packages."""
 import argparse
+from datetime import datetime
 import hashlib
 import json
 import re
@@ -10,13 +11,55 @@ TYPES = {'expedition': ('expeditions', {'.zip', '.atlasexpedition'}),
          'music': ('music', {'.zip', '.atlasradio'}),
          'theme': ('themes', {'.atlastheme', '.json'})}
 LIMIT = 256 * 1024 * 1024
+HEX6 = re.compile(r'^#[0-9a-fA-F]{6}$')
+LAYOUTS = {'orbit', 'dusk', 'horizon'}
 
 def require(test, message):
     if not test:
         raise ValueError(message)
 
+def check_iso(value, label):
+    require(isinstance(value, str) and value.endswith('Z'), f'Invalid {label} timestamp: {value}')
+    try:
+        datetime.fromisoformat(value.replace('Z', '+00:00'))
+    except ValueError as err:
+        raise ValueError(f'Invalid {label} timestamp: {value}') from err
+
+def verify_preview(kind, local, preview, ident):
+    if kind == 'theme':
+        pack = json.loads(local.read_text(encoding='utf-8'))
+        theme = pack.get('theme') or {}
+        require(theme.get('id') == ident, f'Theme internal id mismatch for {ident}: {theme.get("id")}')
+        require(isinstance(preview, dict), f'Missing theme preview for {ident}')
+        require(preview.get('tokens') == theme.get('tokens'), f'Theme preview tokens mismatch for {ident}')
+        require(isinstance(preview['tokens'], list) and len(preview['tokens']) == 8
+                and all(isinstance(c, str) and HEX6.match(c) for c in preview['tokens']),
+                f'Invalid theme preview tokens for {ident}')
+        if 'ribbon' in theme or 'ribbon' in preview:
+            require(preview.get('ribbon') == theme.get('ribbon'), f'Theme preview ribbon mismatch for {ident}')
+            require(isinstance(preview['ribbon'], list) and 2 <= len(preview['ribbon']) <= 6
+                    and all(isinstance(c, str) and HEX6.match(c) for c in preview['ribbon']),
+                    f'Invalid theme preview ribbon (must have 2 to 6 hex colours) for {ident}')
+        if 'sky' in theme or 'sky' in preview:
+            require(preview.get('sky') == theme.get('sky'), f'Theme preview sky mismatch for {ident}')
+    elif kind == 'music' and local.suffix.lower() == '.atlasradio':
+        pack = json.loads(local.read_text(encoding='utf-8'))
+        if 'id' in pack:
+            require(pack.get('id') == ident, f'Music pack internal id mismatch for {ident}: {pack.get("id")}')
+        art = pack.get('artwork')
+        if preview is not None:
+            require(isinstance(preview, dict), f'Invalid music preview for {ident}')
+            require(preview == art, f'Music preview artwork mismatch for {ident}')
+            require(preview.get('version') == 1 and preview.get('layout') in LAYOUTS
+                    and preview.get('emblem') == 'cosmic-radio'
+                    and isinstance(preview.get('base'), str) and HEX6.match(preview['base'])
+                    and isinstance(preview.get('light'), str) and HEX6.match(preview['light']),
+                    f'Invalid music preview recipe for {ident}')
+            require(set(preview.keys()) <= {'version', 'layout', 'emblem', 'base', 'light'},
+                    f'Unexpected music preview fields for {ident}')
+
 def build(root=ROOT):
-    entries = json.loads((root / 'supplies.json').read_text())
+    entries = json.loads((root / 'supplies.json').read_text(encoding='utf-8'))
     require(isinstance(entries, list), 'supplies.json must contain a list')
     seen, items = set(), []
     for entry in entries:
@@ -34,13 +77,20 @@ def build(root=ROOT):
         require(0 < local.stat().st_size <= LIMIT, 'Package exceeds size limit: ' + name)
         for field in ('title', 'description', 'version', 'license'):
             require(isinstance(entry.get(field), str) and 0 < len(entry[field].strip()) <= 500, 'Invalid ' + field)
+        if 'published' in entry:
+            check_iso(entry['published'], 'published')
+        if 'updated' in entry:
+            check_iso(entry['updated'], 'updated')
+        verify_preview(kind, local, entry.get('preview'), ident)
         digest = hashlib.sha256()
         with local.open('rb') as stream:
             for chunk in iter(lambda: stream.read(1024 * 1024), b''):
                 digest.update(chunk)
-        items.append({k:entry[k] for k in ('id','type','title','description','version','license','file')} |
+        items.append({k: entry[k] for k in ('id', 'type', 'title', 'description', 'version', 'license', 'file')} |
+                     {k: entry[k] for k in ('published', 'updated', 'preview') if k in entry} |
                      {'bytes': local.stat().st_size, 'sha256': digest.hexdigest()})
-    return json.dumps({'schemaVersion': 1, 'items': sorted(items, key=lambda i:i['title'].casefold())},
+    ordered = sorted(items, key=lambda i: (i['title'].casefold(), i['id']))
+    return json.dumps({'schemaVersion': 1, 'items': ordered},
                       indent=2, ensure_ascii=False) + '\n'
 
 if __name__ == '__main__':
@@ -50,7 +100,7 @@ if __name__ == '__main__':
     result = build()
     target = ROOT / 'catalog.json'
     if args.check:
-        if not target.exists() or target.read_text() != result:
+        if not target.exists() or target.read_text(encoding='utf-8') != result:
             raise SystemExit('catalog.json is out of date. Run python3 tools/catalog.py')
     else:
         target.write_text(result, encoding='utf-8')

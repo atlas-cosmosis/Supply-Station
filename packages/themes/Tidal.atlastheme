@@ -1,1 +1,1 @@
-{"format": "atlas-theme-1", "theme": {"version": 1, "id": "tidal-night", "name": "Tidal Night", "scheme": "dark", "tokens": ["#101829", "#142137", "#1c2d45", "#edf6fc", "#b7cadb", "#435b73", "#99e2df", "#ffe08a"]}}
+{"format":"atlas-theme-1","theme":{"version":1,"id":"tidal-night","name":"Tidal Night","scheme":"dark","tokens":["#101829","#142137","#1c2d45","#edf6fc","#b7cadb","#435b73","#99e2df","#ffe08a"],"sky":"tidal","ribbon":["#437be0","#78e3cc","#ffe08a"]}}

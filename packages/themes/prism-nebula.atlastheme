@@ -1,1 +1,1 @@
-{"format":"atlas-theme-1","theme":{"version":1,"id":"prism-nebula","name":"Prism Nebula","scheme":"dark","tokens":["#110f1d","#1c1930","#282342","#fbf8ff","#c9c2df","#62568a","#5ce1e6","#ffd166"],"ribbon":["#e40303","#ff8c00","#ffed00","#008026","#24408e","#732982"]}}
+{"format":"atlas-theme-1","theme":{"version":1,"id":"prism-nebula","name":"Prism Nebula","scheme":"dark","tokens":["#110f1d","#1c1930","#282342","#fbf8ff","#c9c2df","#62568a","#5ce1e6","#ffd166"],"ribbon":["#e40303","#ff8c00","#ffed00","#008026","#24408e","#732982"],"sky":"prism"}}

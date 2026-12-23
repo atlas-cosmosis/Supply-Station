@@ -18,11 +18,29 @@ button,.download{cursor:pointer;font-weight:650}button:hover,article:hover{borde
 input{margin-left:auto;max-width:100%;min-width:0}input::placeholder{color:#b0bed6}
 #status{font-size:.9rem;margin:16px 0}
 article{padding:26px;gap:24px;border:1px solid #3d496b;border-radius:20px;background:linear-gradient(115deg,#202d4a,#131a30);margin-bottom:18px}
-article img{width:16%;max-width:146px}article>div{flex:1;min-width:0;overflow-wrap:anywhere}
+article>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.hubThumb{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:14px;flex:none;width:128px;height:96px;box-sizing:border-box}
+.expThumb{display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#2d426c,#111a33 75%);border:1px solid #485b84;padding:10px}
+.expThumb img{width:100%;height:100%;object-fit:contain}
+.radioArt{background:radial-gradient(ellipse at 10% 100%,var(--beam),transparent 66%),var(--night);box-shadow:inset 0 0 0 1px #ffffff26}
+.radioArt:before,.radioArt:after{position:absolute;content:"";inset:21% 5%;transform:rotate(-18deg);border-radius:100%;border:1px solid #ffffff70}
+.radioArt:after{inset:12% 9%;transform:rotate(16deg);border-style:dashed;opacity:.55}
+.radioArt.dusk{background:radial-gradient(circle at 78% 65%,var(--beam) 0 17%,transparent 18%),linear-gradient(10deg,var(--night) 20%,var(--beam) 23%,var(--night) 78%)}
+.radioArt.horizon{background:radial-gradient(ellipse 96% 54% at 58% 120%,var(--night) 95%,var(--beam) 99%,transparent 104%),linear-gradient(166deg,var(--night) 40%,var(--beam))}
+.radioArt img{position:absolute;inset:0;width:66%;height:78%;margin:auto;object-fit:contain;z-index:1;filter:drop-shadow(0 2px 5px #050c1d)}
+.skySample{background:var(--stripe) bottom/100% 8% no-repeat,radial-gradient(at 80% 3%,color-mix(in srgb,var(--beam) 33%,transparent),transparent 72%),var(--night);box-shadow:inset 0 0 0 1px #ffffff2e}
+.skySample:before,.skySample:after,.skySample i,.skySample em,.skySample b{content:"";position:absolute;border-radius:50%;inset:17% 17% 25%;transform:rotate(-24deg);border:1px solid color-mix(in srgb,var(--beam) 62%,transparent)}
+.skySample:after{inset:8% 30% 12%;transform:rotate(40deg)}
+.skySample i,.skySample b,.skySample em{inset:26% auto auto 39%;width:22%;aspect-ratio:1;background:linear-gradient(133deg,var(--dot),var(--beam) 56%,var(--night));border:0}
+.skySample b,.skySample em{width:7%;left:19%;top:56%;background:var(--dot)}
+.skySample em{left:74%;top:20%;background:var(--beam)}
 .download{display:inline-block;background:#94f1e5;color:#092432;text-decoration:none;text-align:center}
 details{font-size:.85rem;color:#c1cbe2}summary{cursor:pointer}code{display:block;overflow-wrap:anywhere}
 #install{margin:46px 0;padding-top:26px;border-top:1px solid #39445f}ol{padding-left:22px}li{margin-bottom:8px}footer{border-top:1px solid #39445f}
 :focus-visible{outline:3px solid #ffdb87;outline-offset:3px}
 @media(max-width:800px){input{width:100%}article{flex-wrap:wrap;gap:14px;padding:18px}.download{width:100%}.hero p{font-size:1rem}}
-@media(max-width:580px){header,footer{font-size:.78rem}.logo{font-size:.94rem;gap:5px}.logo img{width:28px}.hero{position:relative;display:block;padding:26px 0 32px}.sky{position:absolute;right:0;top:20px;width:24%}.sky img{width:75%}.hero p{margin-top:22px}button{flex:auto;padding:8px;font-size:.92rem}article img{width:64px}article{align-items:start}article h2{font-size:1.4rem}article p{font-size:.94rem}}
-@media(max-width:370px){.sky{display:none}article img{display:none}}
+@media(max-width:580px){header,footer{font-size:.78rem}.logo{font-size:.94rem;gap:5px}.logo img{width:28px}.hero{position:relative;display:block;padding:26px 0 32px}.sky{position:absolute;right:0;top:20px;width:24%}.sky img{width:75%}.hero p{margin-top:22px}button{flex:auto;padding:8px;font-size:.92rem}.hubThumb{width:84px;height:68px}article{align-items:start}article h2{font-size:1.4rem}article p{font-size:.94rem}}
+@media(max-width:370px){.sky{display:none}.hubThumb{width:68px;height:56px}}
+.skySample[data-sky-preview="black"]{background:var(--stripe) bottom/100% 8% no-repeat,radial-gradient(at 80% 10%,color-mix(in srgb,var(--beam) 24%,transparent),transparent 62%),#000;box-shadow:inset 0 0 0 1px var(--ring,#2e3a4d)}
+.skySample[data-sky-preview="chart"]{background:var(--stripe) bottom/100% 8% no-repeat,radial-gradient(at 80% 6%,color-mix(in srgb,var(--beam) 20%,transparent),transparent 68%),var(--night);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ring,#b89f80) 75%,#5c4b37)}
+.skySample[data-sky-preview="chart"]:before,.skySample[data-sky-preview="chart"]:after{border-color:color-mix(in srgb,var(--beam) 58%,var(--ring,#84522f))}

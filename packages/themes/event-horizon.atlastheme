@@ -1,1 +1,1 @@
-{"format":"atlas-theme-1","theme":{"version":1,"id":"event-horizon","name":"Event Horizon","scheme":"dark","tokens":["#000000","#080a0f","#11151f","#f0f4ff","#a9b6cc","#2e3a4d","#7dd3fc","#fbbf24"],"ribbon":["#1e293b","#7dd3fc","#818cf8"]}}
+{"format":"atlas-theme-1","theme":{"version":1,"id":"event-horizon","name":"Event Horizon","scheme":"dark","tokens":["#000000","#080a0f","#11151f","#f0f4ff","#a9b6cc","#2e3a4d","#7dd3fc","#fbbf24"],"ribbon":["#1e293b","#7dd3fc","#818cf8"],"sky":"black"}}

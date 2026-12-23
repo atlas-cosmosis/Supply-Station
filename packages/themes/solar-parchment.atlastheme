@@ -1,1 +1,1 @@
-{"format":"atlas-theme-1","theme":{"version":1,"id":"solar-parchment","name":"Solar Parchment","scheme":"light","tokens":["#fbf6ec","#fffdf8","#f2e8d5","#231b12","#5c4b37","#b89f80","#c2590a","#1d4ed8"],"ribbon":["#c2590a","#e09f3e","#1d4ed8"]}}
+{"format":"atlas-theme-1","theme":{"version":1,"id":"solar-parchment","name":"Solar Parchment","scheme":"light","tokens":["#fbf6ec","#fffdf8","#f2e8d5","#231b12","#5c4b37","#b89f80","#b54f06","#1d4ed8"],"ribbon":["#b54f06","#e09f3e","#1d4ed8"],"sky":"chart"}}

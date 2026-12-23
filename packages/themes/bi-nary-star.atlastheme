@@ -1,1 +1,1 @@
-{"format":"atlas-theme-1","theme":{"version":1,"id":"bi-nary-star","name":"Bi-nary Star","scheme":"dark","tokens":["#0e102b","#1c163d","#291e52","#f7f2ff","#d1c1e8","#7d4b94","#f55ca8","#6ea8ff"],"ribbon":["#d60270","#9b4f96","#0038a8"]}}
+{"format":"atlas-theme-1","theme":{"version":1,"id":"bi-nary-star","name":"Bi-nary Star","scheme":"dark","tokens":["#0e102b","#1c163d","#291e52","#f7f2ff","#d1c1e8","#7d4b94","#f55ca8","#6ea8ff"],"ribbon":["#d60270","#9b4f96","#0038a8"],"sky":"binary"}}

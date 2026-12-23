@@ -1,1 +1,1 @@
-{"format":"atlas-theme-1","theme":{"version":1,"id":"synthwave-supernova","name":"Synthwave Supernova","scheme":"dark","tokens":["#080416","#130b2b","#1e1342","#f3f7ff","#b7c3eb","#5b3296","#00f5d4","#ff2e97"],"ribbon":["#ff2e97","#9d4edd","#00f5d4"]}}
+{"format":"atlas-theme-1","theme":{"version":1,"id":"synthwave-supernova","name":"Synthwave Supernova","scheme":"dark","tokens":["#080416","#130b2b","#1e1342","#f3f7ff","#b7c3eb","#5b3296","#00f5d4","#ff2e97"],"ribbon":["#ff2e97","#9d4edd","#00f5d4"],"sky":"neon"}}

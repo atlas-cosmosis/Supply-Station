@@ -1,1 +1,1 @@
-{"format":"atlas-theme-1","theme":{"version":1,"id":"pan-galactic-drift","name":"Pan-galactic Drift","scheme":"dark","tokens":["#0b1526","#13233d","#1c3254","#f4fbff","#b8d4e8","#2e7da8","#ff5ca8","#ffd84d"],"ribbon":["#ff218c","#ffd800","#21b1ff"]}}
+{"format":"atlas-theme-1","theme":{"version":1,"id":"pan-galactic-drift","name":"Pan-galactic Drift","scheme":"dark","tokens":["#0b1526","#13233d","#1c3254","#f4fbff","#b8d4e8","#2e7da8","#ff5ca8","#ffd84d"],"ribbon":["#ff218c","#ffd800","#21b1ff"],"sky":"drift"}}

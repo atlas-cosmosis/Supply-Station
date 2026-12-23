@@ -4,18 +4,34 @@
     "type": "music",
     "title": "Deep Space Starter",
     "description": "Two offline tracks · Exploration Theme and First Light Particles.",
-    "version": "1.0",
+    "version": "1.1",
     "license": "CC0 1.0 · Exploration Theme by Cleyton Kauffman (https://soundcloud.com/cleytonkauffman) and First Light Particles by Yoiyami. Converted to Opus.",
-    "file": "packages/music/deep-space-starter.atlasradio"
+    "file": "packages/music/deep-space-starter.atlasradio",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "version": 1,
+      "layout": "orbit",
+      "emblem": "cosmic-radio",
+      "base": "#15255c",
+      "light": "#529dff"
+    }
   },
   {
     "id": "lo-fi-starter",
     "type": "music",
     "title": "Lo-Fi Starter",
-    "description": "Two offline tracks · Pretty Little Lies and Vintage.",
-    "version": "1.0",
-    "license": "CC0 1.0 · Pretty Little Lies and Vintage by Holizna. Converted to Opus.",
-    "file": "packages/music/lo-fi-starter.atlasradio"
+    "description": "Two offline tracks · Creature Comforts and Vintage.",
+    "version": "1.2",
+    "license": "CC0 1.0 · Creature Comforts and Vintage by Holizna. Converted to Opus.",
+    "file": "packages/music/lo-fi-starter.atlasradio",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "version": 1,
+      "layout": "dusk",
+      "emblem": "cosmic-radio",
+      "base": "#472450",
+      "light": "#fa996f"
+    }
   },
   {
     "id": "beacon-drift",
@@ -24,87 +40,251 @@
     "description": "Track a drifting signal, budget fuel and bring the crew home. Explore three planets with six lessons per edition and three games. Requires Atlas Cosmosis 4.0 or later.",
     "version": "4.0.0",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/expeditions/Beacon.zip"
+    "file": "packages/expeditions/Beacon.zip",
+    "published": "2026-12-22T13:42:45Z"
   },
   {
     "id": "low-orbit",
     "type": "music",
     "title": "Low Orbit",
     "description": "A quiet 48-second instrumental with soft synth chords and a slow, repeating melody.",
-    "version": "1.0",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/music/LowOrbit.atlasradio"
+    "file": "packages/music/LowOrbit.atlasradio",
+    "published": "2026-12-22T13:42:45Z",
+    "preview": {
+      "version": 1,
+      "layout": "horizon",
+      "emblem": "cosmic-radio",
+      "base": "#332045",
+      "light": "#f3c869"
+    }
   },
   {
     "id": "tidal-night",
     "type": "theme",
     "title": "Tidal Night",
-    "description": "Deep blue panels, sea-glass accents and warm gold highlights for evening study.",
-    "version": "1.0",
+    "description": "An evening by the ocean.",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/themes/Tidal.atlastheme"
+    "file": "packages/themes/Tidal.atlastheme",
+    "published": "2026-12-22T13:42:45Z",
+    "preview": {
+      "tokens": [
+        "#101829",
+        "#142137",
+        "#1c2d45",
+        "#edf6fc",
+        "#b7cadb",
+        "#435b73",
+        "#99e2df",
+        "#ffe08a"
+      ],
+      "ribbon": [
+        "#437be0",
+        "#78e3cc",
+        "#ffe08a"
+      ],
+      "sky": "tidal"
+    }
   },
   {
     "id": "synthwave-supernova",
     "type": "theme",
     "title": "Synthwave Supernova",
-    "description": "Neon cyan controls and hot pink focus rings on deep ultraviolet panels.",
-    "version": "1.0",
+    "description": "Retro arcade after dark.",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/themes/synthwave-supernova.atlastheme"
+    "file": "packages/themes/synthwave-supernova.atlastheme",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "tokens": [
+        "#080416",
+        "#130b2b",
+        "#1e1342",
+        "#f3f7ff",
+        "#b7c3eb",
+        "#5b3296",
+        "#00f5d4",
+        "#ff2e97"
+      ],
+      "ribbon": [
+        "#ff2e97",
+        "#9d4edd",
+        "#00f5d4"
+      ],
+      "sky": "neon"
+    }
   },
   {
     "id": "bi-nary-star",
     "type": "theme",
     "title": "Bi-nary Star",
-    "description": "Bi Pride colours with pink controls, electric blue focus rings and indigo panels.",
-    "version": "1.0",
+    "description": "Bi Pride · paired stars.",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/themes/bi-nary-star.atlastheme"
+    "file": "packages/themes/bi-nary-star.atlastheme",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "tokens": [
+        "#0e102b",
+        "#1c163d",
+        "#291e52",
+        "#f7f2ff",
+        "#d1c1e8",
+        "#7d4b94",
+        "#f55ca8",
+        "#6ea8ff"
+      ],
+      "ribbon": [
+        "#d60270",
+        "#9b4f96",
+        "#0038a8"
+      ],
+      "sky": "binary"
+    }
   },
   {
     "id": "pan-galactic-drift",
     "type": "theme",
     "title": "Pan-galactic Drift",
-    "description": "Pan Pride colours with magenta controls and golden focus rings against midnight blue.",
-    "version": "1.0",
+    "description": "Pan Pride · drifting starlight.",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/themes/pan-galactic-drift.atlastheme"
+    "file": "packages/themes/pan-galactic-drift.atlastheme",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "tokens": [
+        "#0b1526",
+        "#13233d",
+        "#1c3254",
+        "#f4fbff",
+        "#b8d4e8",
+        "#2e7da8",
+        "#ff5ca8",
+        "#ffd84d"
+      ],
+      "ribbon": [
+        "#ff218c",
+        "#ffd800",
+        "#21b1ff"
+      ],
+      "sky": "drift"
+    }
   },
   {
     "id": "prism-nebula",
     "type": "theme",
     "title": "Prism Nebula",
-    "description": "LGBTQ+ Pride palette with luminous teal controls and gold focus rings on dark plum.",
-    "version": "1.0",
+    "description": "LGBTQ+ Pride · spectrum trails.",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/themes/prism-nebula.atlastheme"
+    "file": "packages/themes/prism-nebula.atlastheme",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "tokens": [
+        "#110f1d",
+        "#1c1930",
+        "#282342",
+        "#fbf8ff",
+        "#c9c2df",
+        "#62568a",
+        "#5ce1e6",
+        "#ffd166"
+      ],
+      "ribbon": [
+        "#e40303",
+        "#ff8c00",
+        "#ffed00",
+        "#008026",
+        "#24408e",
+        "#732982"
+      ],
+      "sky": "prism"
+    }
   },
   {
     "id": "event-horizon",
     "type": "theme",
     "title": "Event Horizon",
-    "description": "Pure black canvas with cool blue controls and amber focus rings for night study.",
-    "version": "1.0",
+    "description": "True black for OLED and AMOLED displays.",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/themes/event-horizon.atlastheme"
+    "file": "packages/themes/event-horizon.atlastheme",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "tokens": [
+        "#000000",
+        "#080a0f",
+        "#11151f",
+        "#f0f4ff",
+        "#a9b6cc",
+        "#2e3a4d",
+        "#7dd3fc",
+        "#fbbf24"
+      ],
+      "ribbon": [
+        "#1e293b",
+        "#7dd3fc",
+        "#818cf8"
+      ],
+      "sky": "black"
+    }
   },
   {
     "id": "solar-parchment",
     "type": "theme",
     "title": "Solar Parchment",
-    "description": "Light theme with warm cream pages, dark brown text and burnt orange controls.",
-    "version": "1.0",
+    "description": "A sunlit star chart.",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/themes/solar-parchment.atlastheme"
+    "file": "packages/themes/solar-parchment.atlastheme",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "tokens": [
+        "#fbf6ec",
+        "#fffdf8",
+        "#f2e8d5",
+        "#231b12",
+        "#5c4b37",
+        "#b89f80",
+        "#b54f06",
+        "#1d4ed8"
+      ],
+      "ribbon": [
+        "#b54f06",
+        "#e09f3e",
+        "#1d4ed8"
+      ],
+      "sky": "chart"
+    }
   },
   {
     "id": "mossy-moonbase",
     "type": "theme",
     "title": "Mossy Moonbase",
-    "description": "Pine green panels with soft white text, mint controls and bright yellow focus rings.",
-    "version": "1.0",
+    "description": "A quiet forest canopy.",
+    "version": "1.1",
     "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/themes/mossy-moonbase.atlastheme"
+    "file": "packages/themes/mossy-moonbase.atlastheme",
+    "published": "2026-12-23T00:44:53Z",
+    "preview": {
+      "tokens": [
+        "#0a1714",
+        "#122620",
+        "#1b362e",
+        "#eef7f2",
+        "#b2cfc2",
+        "#3f6b5c",
+        "#6ee7b7",
+        "#fde047"
+      ],
+      "ribbon": [
+        "#2d6a4f",
+        "#6ee7b7",
+        "#fde047"
+      ],
+      "sky": "moss"
+    }
   }
 ]
