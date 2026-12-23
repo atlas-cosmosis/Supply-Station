@@ -2,6 +2,28 @@
   "schemaVersion": 1,
   "items": [
     {
+      "id": "deep-space-starter",
+      "type": "music",
+      "title": "Deep Space Starter",
+      "description": "Two offline tracks · Exploration Theme and First Light Particles.",
+      "version": "1.0",
+      "license": "CC0 1.0 · Exploration Theme by Cleyton Kauffman (https://soundcloud.com/cleytonkauffman) and First Light Particles by Yoiyami. Converted to Opus.",
+      "file": "packages/music/deep-space-starter.atlasradio",
+      "bytes": 3470781,
+      "sha256": "4cdcfd70ac4a9f566285936e6b474a63f3bc304959a5fba726c73051244bafcd"
+    },
+    {
+      "id": "lo-fi-starter",
+      "type": "music",
+      "title": "Lo-Fi Starter",
+      "description": "Two offline tracks · Pretty Little Lies and Vintage.",
+      "version": "1.0",
+      "license": "CC0 1.0 · Pretty Little Lies and Vintage by Holizna. Converted to Opus.",
+      "file": "packages/music/lo-fi-starter.atlasradio",
+      "bytes": 4626008,
+      "sha256": "931a6e35b395bccd4f9a28ac916a0b34866b26239bd2e75b6c953116a92251a7"
+    },
+    {
       "id": "beacon-drift",
       "type": "expedition",
       "title": "Beacon Drift",
@@ -33,6 +55,83 @@
       "file": "packages/themes/Tidal.atlastheme",
       "bytes": 214,
       "sha256": "d5d3279d13d9fca7000247a9f2e28fd823ab8f170d5c16c63ddb9f28854399ec"
+    },
+    {
+      "id": "synthwave-supernova",
+      "type": "theme",
+      "title": "Synthwave Supernova",
+      "description": "Neon cyan controls and hot pink focus rings on deep ultraviolet panels.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/themes/synthwave-supernova.atlastheme",
+      "bytes": 253,
+      "sha256": "0c8ae7b9302acd13e3a25c247f3e3ade8e308debb80c98e2ef49bb5e7a7b8504"
+    },
+    {
+      "id": "bi-nary-star",
+      "type": "theme",
+      "title": "Bi-nary Star",
+      "description": "Bi Pride colours with pink controls, electric blue focus rings and indigo panels.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/themes/bi-nary-star.atlastheme",
+      "bytes": 239,
+      "sha256": "8dfe40cd947cbe45327ba448989b7880ce63e9a07dcc0bb9d45eae982a5834a4"
+    },
+    {
+      "id": "pan-galactic-drift",
+      "type": "theme",
+      "title": "Pan-galactic Drift",
+      "description": "Pan Pride colours with magenta controls and golden focus rings against midnight blue.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/themes/pan-galactic-drift.atlastheme",
+      "bytes": 251,
+      "sha256": "479076cefb24ed824e43626ca40aeccd154f8ec579542cba28b6c3ed6c66cb89"
+    },
+    {
+      "id": "prism-nebula",
+      "type": "theme",
+      "title": "Prism Nebula",
+      "description": "LGBTQ+ Pride palette with luminous teal controls and gold focus rings on dark plum.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/themes/prism-nebula.atlastheme",
+      "bytes": 269,
+      "sha256": "cbb47cec3cb5fed11b2354854cc66f294bea06345253c5b7b0fcd65e8308ba39"
+    },
+    {
+      "id": "event-horizon",
+      "type": "theme",
+      "title": "Event Horizon",
+      "description": "Pure black canvas with cool blue controls and amber focus rings for night study.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/themes/event-horizon.atlastheme",
+      "bytes": 241,
+      "sha256": "d24a24467203b0a88d05e081dfaee6785a4cd120246a47ef2666aeb35c3b74b5"
+    },
+    {
+      "id": "solar-parchment",
+      "type": "theme",
+      "title": "Solar Parchment",
+      "description": "Light theme with warm cream pages, dark brown text and burnt orange controls.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/themes/solar-parchment.atlastheme",
+      "bytes": 246,
+      "sha256": "844ad8c768dce5decbb82d2fe0896b868275d07312f4032b79143d0a2e9420a2"
+    },
+    {
+      "id": "mossy-moonbase",
+      "type": "theme",
+      "title": "Mossy Moonbase",
+      "description": "Pine green panels with soft white text, mint controls and bright yellow focus rings.",
+      "version": "1.0",
+      "license": "Personal use in Atlas Cosmosis",
+      "file": "packages/themes/mossy-moonbase.atlastheme",
+      "bytes": 243,
+      "sha256": "60bdb942c8f997aafe0edbdd995a96857f579cbd6954e52a8742c028ed0c284e"
     }
   ]
 }
