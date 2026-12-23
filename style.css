@@ -44,3 +44,6 @@ details{font-size:.85rem;color:#c1cbe2}summary{cursor:pointer}code{display:block
 .skySample[data-sky-preview="black"]{background:var(--stripe) bottom/100% 8% no-repeat,radial-gradient(at 80% 10%,color-mix(in srgb,var(--beam) 24%,transparent),transparent 62%),#000;box-shadow:inset 0 0 0 1px var(--ring,#2e3a4d)}
 .skySample[data-sky-preview="chart"]{background:var(--stripe) bottom/100% 8% no-repeat,radial-gradient(at 80% 6%,color-mix(in srgb,var(--beam) 20%,transparent),transparent 68%),var(--night);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ring,#b89f80) 75%,#5c4b37)}
 .skySample[data-sky-preview="chart"]:before,.skySample[data-sky-preview="chart"]:after{border-color:color-mix(in srgb,var(--beam) 58%,var(--ring,#84522f))}
+
+.descriptionMore{font-size:1rem;margin:0 0 1em}.descriptionMore summary{color:#94f1e5;font-weight:600;width:fit-content}.descriptionMore p{margin:.5em 0 0}
+

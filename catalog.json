@@ -224,6 +224,25 @@
       "sha256": "b1e5b7c5abccf9e7fa0dead0da03fbd47d283431056582179f5e9e98ad1a525b"
     },
     {
+      "id": "purrple-cat-essentials",
+      "type": "music",
+      "title": "Purrple Cat Essentials",
+      "description": "Ten beautiful lo-fi tracks by Purrple Cat. At nearly 30 minutes, this pack brings her warm, dreamy instrumentals straight to Cosmic Radio. [https://purrplecat.com](https://purrplecat.com)",
+      "version": "1.0",
+      "license": "Purrple Cat · https://purrplecat.com · Courtesy of https://www.free-stock-music.com · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/ · Encoded to Opus.",
+      "file": "packages/music/purrple-cat-essentials.atlasradio",
+      "published": "2026-12-23T20:16:55Z",
+      "preview": {
+        "version": 1,
+        "layout": "orbit",
+        "emblem": "cosmic-radio",
+        "base": "#261447",
+        "light": "#c084fc"
+      },
+      "bytes": 21185855,
+      "sha256": "99e46498bacb98270fb5185377691d440d22d32a5eece4ce7e60f9a8e100ae5e"
+    },
+    {
       "id": "solar-parchment",
       "type": "theme",
       "title": "Solar Parchment",

@@ -23,6 +23,51 @@ function add(parent,tag,text){
  parent.append(el);
  return el;
 }
+
+// Descriptions support HTTPS links and show the first two sentences by default.
+function descriptionParts(value){
+ const links=[];
+ const marked=value.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g,(whole,label,url)=>{
+  try{
+   const parsed=new URL(url);
+   if(parsed.protocol!=='https:'||parsed.username||parsed.password)return whole;
+   const index=links.push({label,url:parsed.href})-1;
+   return '\u0001'+index+'\u0002';
+  }catch{return whole}
+ });
+ const ends=[...marked.matchAll(/[.!?]+(?=\s|$)/g)];
+ if(ends.length>=2){
+  const end=ends[1].index+ends[1][0].length;
+  const tail=marked.slice(end).trim();
+  // A trailing source link belongs with the second sentence.
+  if(tail.replace(/\u0001\d+\u0002/g,'').trim())
+   return {short:marked.slice(0,end),rest:tail,links};
+ }
+ return {short:marked,rest:'',links};
+}
+function appendDescriptionText(parent,value,links){
+ const marker=/\u0001(\d+)\u0002/g;
+ let start=0;
+ for(const match of value.matchAll(marker)){
+  parent.append(document.createTextNode(value.slice(start,match.index)));
+  const link=links[Number(match[1])];
+  const a=add(parent,'a',link.label);
+  a.href=link.url;a.rel='noopener noreferrer';a.target='_blank';
+  start=match.index+match[0].length;
+ }
+ parent.append(document.createTextNode(value.slice(start)));
+}
+function addDescription(parent,value){
+ const parts=descriptionParts(value);
+ appendDescriptionText(add(parent,'p'),parts.short,parts.links);
+ if(parts.rest){
+  const details=add(parent,'details');details.className='descriptionMore';
+  const summary=add(details,'summary','Read more ↓');
+  appendDescriptionText(add(details,'p'),parts.rest,parts.links);
+  details.addEventListener('toggle',()=>{summary.textContent=details.open?'Show less ↑':'Read more ↓'});
+ }
+}
+
 function themeSpec(x){
  const pv=x?.preview;
  if(pv&&Array.isArray(pv.tokens)&&pv.tokens.length===8&&pv.tokens.every(c=>hex6.test(c))){
@@ -81,7 +126,7 @@ function render(){
   const detail=add(card,'div');
   const tag=x.type==='music'?'COSMIC RADIO':x.type.toUpperCase();
   add(detail,'small',tag+'   ·   V'+x.version);
-  add(detail,'h2',x.title);add(detail,'p',x.description);
+  add(detail,'h2',x.title);addDescription(detail,x.description);
   const more=add(detail,'details');add(more,'summary','Licence and checksum');
   add(more,'p',x.license);add(more,'code','SHA-256 '+x.sha256);
   const size=x.bytes<1000?x.bytes+' B':x.bytes<1e6?Math.ceil(x.bytes/1000)+' KB':(x.bytes/1e6).toFixed(1)+' MB';
@@ -96,7 +141,8 @@ for(const b of document.querySelectorAll('button'))b.onclick=()=>{
  search.value='';search.placeholder='Search '+labels[kind];render();
 };
 search.oninput=render;
-fetch('./catalog.json?release=400c7',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+fetch('./catalog.json?release=400c8',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
  if(data.schemaVersion!==1||!Array.isArray(data.items)||!data.items.every(x=>Object.hasOwn(kinds,x.type)&&x.file.startsWith('packages/'+kinds[x.type]+'/')&&/^packages\/[a-z]+\/[A-Za-z0-9][\w.-]*$/.test(x.file)&&/^[a-f0-9]{64}$/.test(x.sha256)))throw Error();
  all=data.items;render();
 }).catch(()=>{info.textContent='Catalogue unavailable. Check your connection and reload.'});
+
