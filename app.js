@@ -109,7 +109,7 @@ function thumb(x){
  wrap.className='expThumb hubThumb';
  wrap.setAttribute('aria-hidden','true');
  const img=document.createElement('img');
- img.src=x.id==='beacon-drift'?'beacon.svg':kind+'.webp';
+ img.src=x.cover||kind+'.webp';
  img.alt='';
  wrap.append(img);
  return wrap;
@@ -138,7 +138,7 @@ function render(){
 for(const b of document.querySelectorAll('button'))b.onclick=()=>{
  kind=b.dataset.kind;
  for(const other of document.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));
- search.value='';search.placeholder='Search '+labels[kind];render();
+ const h1=document.querySelector('.hero h1'),art=document.querySelector('.hero .sky img:last-child');if(h1)h1.textContent=b.textContent;if(art)art.src=kind+'.webp';search.value='';search.placeholder='Search '+labels[kind];render();
 };
 search.oninput=render;
 fetch('./catalog.json?release=400c8',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{

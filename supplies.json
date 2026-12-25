@@ -1,63 +1,29 @@
 [
   {
-    "id": "deep-space-starter",
-    "type": "music",
-    "title": "Deep Space Starter",
-    "description": "Two offline tracks · Exploration Theme and First Light Particles.",
-    "version": "1.1",
-    "license": "CC0 1.0 · Exploration Theme by Cleyton Kauffman (https://soundcloud.com/cleytonkauffman) and First Light Particles by Yoiyami. Converted to Opus.",
-    "file": "packages/music/deep-space-starter.atlasradio",
-    "published": "2026-12-23T00:44:53Z",
-    "preview": {
-      "version": 1,
-      "layout": "orbit",
-      "emblem": "cosmic-radio",
-      "base": "#15255c",
-      "light": "#529dff"
-    }
-  },
-  {
-    "id": "lo-fi-starter",
-    "type": "music",
-    "title": "Lo-Fi Starter",
-    "description": "Two offline tracks · Creature Comforts and Vintage.",
-    "version": "1.2",
-    "license": "CC0 1.0 · Creature Comforts and Vintage by Holizna. Converted to Opus.",
-    "file": "packages/music/lo-fi-starter.atlasradio",
-    "published": "2026-12-23T00:44:53Z",
-    "preview": {
-      "version": 1,
-      "layout": "dusk",
-      "emblem": "cosmic-radio",
-      "base": "#472450",
-      "light": "#fa996f"
-    }
-  },
-  {
-    "id": "beacon-drift",
+    "id": "anat101",
     "type": "expedition",
-    "title": "Beacon Drift",
-    "description": "Track a drifting signal, budget fuel and bring the crew home. Explore three planets with six lessons per edition and three games. Requires Atlas Cosmosis 4.0 or later.",
+    "title": "ANAT101: Human Anatomy",
+    "description": "Explore 12 anatomical systems across 120 Base and 120 Hardmode lessons with 3D BodyParts3D models and five upgraded exclusive games (Dr. Cosmos: Surgical Precision, Microcosmos, Skeleton Assembly, Neural Override, and Body in Crisis). Requires Atlas Cosmosis 4.0 or later.",
     "version": "4.0.0",
-    "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/expeditions/Beacon.zip",
-    "published": "2026-12-22T13:42:45Z"
+    "license": "OpenStax Anatomy and Physiology 2e (CC BY-NC-SA 4.0) and BodyParts3D (CC BY-SA 2.1 Japan / CC BY 4.0).",
+    "file": "packages/expeditions/ANAT101.zip",
+    "published": "2026-12-26T00:00:00Z"
   },
   {
-    "id": "low-orbit",
+    "id": "astro-hits",
     "type": "music",
-    "title": "Low Orbit",
-    "description": "A quiet 48-second instrumental with soft synth chords and a slow, repeating melody.",
-    "version": "1.1",
-    "license": "Personal use in Atlas Cosmosis",
-    "file": "packages/music/LowOrbit.atlasradio",
-    "published": "2026-12-22T13:42:45Z",
+    "title": "Astro Hits",
+    "description": "Four offline tracks spanning deep space and lo-fi · Exploration Theme, First Light Particles, Creature Comforts, and Vintage.",
+    "version": "1.0",
+    "license": "CC0 1.0 · Exploration Theme by Cleyton Kauffman (https://soundcloud.com/cleytonkauffman), First Light Particles by Yoiyami, and Creature Comforts & Vintage by Holizna. Converted to Opus.",
+    "file": "packages/music/astro-hits.atlasradio",
+    "published": "2026-12-25T21:37:00Z",
     "preview": {
       "version": 1,
       "layout": "horizon",
       "emblem": "cosmic-radio",
-      "base": "#332045",
-      "light": "#f3c869"
+      "base": "#0d3b3e",
+      "light": "#38e8c6"
     }
   },
   {

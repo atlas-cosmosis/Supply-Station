@@ -2,16 +2,35 @@
   "schemaVersion": 1,
   "items": [
     {
-      "id": "beacon-drift",
+      "id": "anat101",
       "type": "expedition",
-      "title": "Beacon Drift",
-      "description": "Track a drifting signal, budget fuel and bring the crew home. Explore three planets with six lessons per edition and three games. Requires Atlas Cosmosis 4.0 or later.",
+      "title": "ANAT101: Human Anatomy",
+      "description": "Explore 12 anatomical systems across 120 Base and 120 Hardmode lessons with 3D BodyParts3D models and five upgraded exclusive games (Dr. Cosmos: Surgical Precision, Microcosmos, Skeleton Assembly, Neural Override, and Body in Crisis). Requires Atlas Cosmosis 4.0 or later.",
       "version": "4.0.0",
-      "license": "Personal use in Atlas Cosmosis",
-      "file": "packages/expeditions/Beacon.zip",
-      "published": "2026-12-22T13:42:45Z",
-      "bytes": 967256,
-      "sha256": "8edb3928c0345d2a32d1715ceaca216a35d0daa02ba7f0d17548044558ff4115"
+      "license": "OpenStax Anatomy and Physiology 2e (CC BY-NC-SA 4.0) and BodyParts3D (CC BY-SA 2.1 Japan / CC BY 4.0).",
+      "file": "packages/expeditions/ANAT101.zip",
+      "published": "2026-12-26T00:00:00Z",
+      "bytes": 44062071,
+      "sha256": "97cde14de6603f5ea62f31bd1201b9dbe1763a601aa923092f0594cdd4cf1e7e"
+    },
+    {
+      "id": "astro-hits",
+      "type": "music",
+      "title": "Astro Hits",
+      "description": "Four offline tracks spanning deep space and lo-fi · Exploration Theme, First Light Particles, Creature Comforts, and Vintage.",
+      "version": "1.0",
+      "license": "CC0 1.0 · Exploration Theme by Cleyton Kauffman (https://soundcloud.com/cleytonkauffman), First Light Particles by Yoiyami, and Creature Comforts & Vintage by Holizna. Converted to Opus.",
+      "file": "packages/music/astro-hits.atlasradio",
+      "published": "2026-12-25T21:37:00Z",
+      "preview": {
+        "version": 1,
+        "layout": "horizon",
+        "emblem": "cosmic-radio",
+        "base": "#0d3b3e",
+        "light": "#38e8c6"
+      },
+      "bytes": 7867719,
+      "sha256": "9331201f0f8f9060e7738edbe1a12c4b6168ab9e53a211d3eacc4b93bc913f70"
     },
     {
       "id": "bi-nary-star",
@@ -44,25 +63,6 @@
       "sha256": "b6c97a143d439b64263de17a307df9bf320f724b13c34ab3c753235c5dd0c2f6"
     },
     {
-      "id": "deep-space-starter",
-      "type": "music",
-      "title": "Deep Space Starter",
-      "description": "Two offline tracks · Exploration Theme and First Light Particles.",
-      "version": "1.1",
-      "license": "CC0 1.0 · Exploration Theme by Cleyton Kauffman (https://soundcloud.com/cleytonkauffman) and First Light Particles by Yoiyami. Converted to Opus.",
-      "file": "packages/music/deep-space-starter.atlasradio",
-      "published": "2026-12-23T00:44:53Z",
-      "preview": {
-        "version": 1,
-        "layout": "orbit",
-        "emblem": "cosmic-radio",
-        "base": "#15255c",
-        "light": "#529dff"
-      },
-      "bytes": 3470881,
-      "sha256": "c532d062e4c2e1e919c30a1098b11503c0c217d835cd46b77c1d26e4f2941a60"
-    },
-    {
       "id": "event-horizon",
       "type": "theme",
       "title": "Event Horizon",
@@ -91,44 +91,6 @@
       },
       "bytes": 254,
       "sha256": "70204241197ad9d41e1eeaf5a316cc32980f9295ce2b023bfc3d445ade98a5a1"
-    },
-    {
-      "id": "lo-fi-starter",
-      "type": "music",
-      "title": "Lo-Fi Starter",
-      "description": "Two offline tracks · Creature Comforts and Vintage.",
-      "version": "1.2",
-      "license": "CC0 1.0 · Creature Comforts and Vintage by Holizna. Converted to Opus.",
-      "file": "packages/music/lo-fi-starter.atlasradio",
-      "published": "2026-12-23T00:44:53Z",
-      "preview": {
-        "version": 1,
-        "layout": "dusk",
-        "emblem": "cosmic-radio",
-        "base": "#472450",
-        "light": "#fa996f"
-      },
-      "bytes": 4397032,
-      "sha256": "046686977e1afc5ffc8b74f4a60e2ccbf5cda75bf02a7cfde3ef3ead35012885"
-    },
-    {
-      "id": "low-orbit",
-      "type": "music",
-      "title": "Low Orbit",
-      "description": "A quiet 48-second instrumental with soft synth chords and a slow, repeating melody.",
-      "version": "1.1",
-      "license": "Personal use in Atlas Cosmosis",
-      "file": "packages/music/LowOrbit.atlasradio",
-      "published": "2026-12-22T13:42:45Z",
-      "preview": {
-        "version": 1,
-        "layout": "horizon",
-        "emblem": "cosmic-radio",
-        "base": "#332045",
-        "light": "#f3c869"
-      },
-      "bytes": 82530,
-      "sha256": "7d6a14f05b6175a7ef32ae2c1d252a1a58d7d3c7c1cd2cc1fbe6664003ce9af0"
     },
     {
       "id": "mossy-moonbase",
