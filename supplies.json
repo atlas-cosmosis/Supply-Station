@@ -2,12 +2,53 @@
   {
     "id": "anat101",
     "type": "expedition",
-    "title": "ANAT101: Human Anatomy",
-    "description": "Explore 12 anatomical systems across 120 Base and 120 Hardmode lessons with 3D BodyParts3D models and five upgraded exclusive games (Dr. Cosmos: Surgical Precision, Microcosmos, Skeleton Assembly, Neural Override, and Body in Crisis). Requires Atlas Cosmosis 4.0 or later.",
-    "version": "4.0.0",
+    "title": "ANAT101: Intro to Human Anatomy",
+    "description": "First-year university human anatomy and physiology across 12 anatomical systems, 120 Base and 120 Hardmode lessons, 3D BodyParts3D models, and five exclusive games (Dr. Cosmos: Surgical Precision, Microcosmos, Skeleton Assembly, Neural Override, and Body in Crisis). Note: Contains educational anatomical nudity in scientific diagrams and 3D models. Requires Atlas Cosmosis 4.4 or later.",
+    "version": "4.4.0",
     "license": "OpenStax Anatomy and Physiology 2e (CC BY-NC-SA 4.0) and BodyParts3D (CC BY-SA 2.1 Japan / CC BY 4.0).",
     "file": "packages/expeditions/ANAT101.zip",
-    "published": "2026-12-26T00:00:00Z"
+    "published": "2026-12-26T00:00:00Z",
+    "updated": "2026-12-27T07:05:00Z"
+  },
+  {
+    "id": "ecol101",
+    "type": "expedition",
+    "title": "ECOL101: Living Systems & Ecology",
+    "description": "Explore 12 ecological worlds across 120 Base and 120 Hardmode lessons with Emerald SVG lesson schematics and four exclusive games (Canopy Web, Cosmos Ecology News, Field Audit, and Pollinator Rush). Requires Atlas Cosmosis 4.4 or later.",
+    "version": "4.4.0",
+    "license": "Educational ecology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
+    "file": "packages/expeditions/ECOL101.zip",
+    "published": "2026-12-27T07:05:00Z"
+  },
+  {
+    "id": "envr111",
+    "type": "expedition",
+    "title": "ENVR111: Planet Under Pressure",
+    "description": "Investigate environmental systems and climate challenges across 12 worlds, 120 Base and 120 Hardmode lessons, and five exclusive games (Carbon Corridor, Cosmos World News, Greenwash Detector, Offset Syndicate, and Trophic Pulse). Requires Atlas Cosmosis 4.4 or later.",
+    "version": "4.4.0",
+    "license": "Educational environmental science curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
+    "file": "packages/expeditions/ENVR111.zip",
+    "published": "2026-12-27T07:05:00Z"
+  },
+  {
+    "id": "hydr311",
+    "type": "expedition",
+    "title": "HYDR311: Basin to Coast",
+    "description": "Trace catchment hydrology and coastal systems across 12 worlds, 120 Base and 120 Hardmode lessons, and five exclusive games (Basin Run, Catchment Commander, Coastal Commander, Cosmos Weather, and Dig Deep). Requires Atlas Cosmosis 4.4 or later.",
+    "version": "4.4.0",
+    "license": "Educational hydrology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
+    "file": "packages/expeditions/HYDR311.zip",
+    "published": "2026-12-27T07:05:00Z"
+  },
+  {
+    "id": "plan121",
+    "type": "expedition",
+    "title": "PLAN121: Intro to Planning",
+    "description": "Study urban and regional planning across 10 worlds, 100 Base and 100 Hardmode lessons, and four exclusive games (Cosmos Town Planner, CWN Civic Desk, DA Desk Audit, and Transit Rush). Requires Atlas Cosmosis 4.4 or later.",
+    "version": "4.4.0",
+    "license": "Educational urban and regional planning curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
+    "file": "packages/expeditions/PLAN121.zip",
+    "published": "2026-12-27T07:05:00Z"
   },
   {
     "id": "astro-hits",
