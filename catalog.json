@@ -11,8 +11,8 @@
       "file": "packages/expeditions/ANAT101.zip",
       "published": "2026-12-26T00:00:00Z",
       "updated": "2026-12-27T07:05:00Z",
-      "bytes": 47101811,
-      "sha256": "4d3985d0c3e5a5396fdc2bf8cc7a6b4bb514977424a5543e0ac8d896056b7d31"
+      "bytes": 47101807,
+      "sha256": "1feebcaf88f30fb42dca9e984534d93db20a8fa8aa395ba979421527fd26b8a1"
     },
     {
       "id": "astro-hits",
