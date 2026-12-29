@@ -6,13 +6,13 @@
       "type": "expedition",
       "title": "ANAT101: Intro to Human Anatomy",
       "description": "First-year university human anatomy and physiology across 12 anatomical systems, 120 Base and 120 Hardmode lessons, 3D BodyParts3D models, and five exclusive games (Dr. Cosmos: Surgical Precision, Microcosmos, Skeleton Assembly, Neural Override, and Body in Crisis). Note: Contains educational anatomical nudity in scientific diagrams and 3D models. Requires Atlas Cosmosis 4.4 or later.",
-      "version": "4.4.0",
+      "version": "4.4.1",
       "license": "OpenStax Anatomy and Physiology 2e (CC BY-NC-SA 4.0) and BodyParts3D (CC BY-SA 2.1 Japan / CC BY 4.0).",
       "file": "packages/expeditions/ANAT101.zip",
       "published": "2026-12-26T00:00:00Z",
-      "updated": "2026-12-27T07:05:00Z",
-      "bytes": 47101807,
-      "sha256": "1feebcaf88f30fb42dca9e984534d93db20a8fa8aa395ba979421527fd26b8a1"
+      "updated": "2026-12-29T05:23:00Z",
+      "bytes": 47082300,
+      "sha256": "bd4f6551b1a7733f606cf892504fb064a9a5a27a8facec4787c446335b7f8d29"
     },
     {
       "id": "astro-hits",
