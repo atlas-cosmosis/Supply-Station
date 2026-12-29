@@ -11,8 +11,6 @@
       "file": "packages/expeditions/ANAT101.zip",
       "published": "2026-12-26T00:00:00Z",
       "updated": "2026-12-30T00:00:00Z",
-      "bytes": 47082322,
-      "sha256": "7d76179ae75076c2293c4967865f50c9825f04d038b1b92456c6b32879c67b0b",
       "parts": [
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-00",
@@ -74,7 +72,9 @@
           "bytes": 944978,
           "sha256": "e477c34431202a2688ce4ee32827b014864babc1078c6b60de3d8c81f7d67a7b"
         }
-      ]
+      ],
+      "bytes": 47082322,
+      "sha256": "7d76179ae75076c2293c4967865f50c9825f04d038b1b92456c6b32879c67b0b"
     },
     {
       "id": "astr101",
@@ -148,9 +148,9 @@
       "license": "Educational ecology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/ECOL101.zip",
       "published": "2026-12-27T07:05:00Z",
+      "updated": "2026-12-30T00:00:00Z",
       "bytes": 471234,
-      "sha256": "6c83d81a47c6004ddd73338c47a2e264b1f24f1279b0601333bd9a37599598fe",
-      "updated": "2026-12-30T00:00:00Z"
+      "sha256": "6c83d81a47c6004ddd73338c47a2e264b1f24f1279b0601333bd9a37599598fe"
     },
     {
       "id": "engt237",
@@ -174,9 +174,9 @@
       "license": "Educational environmental science curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/ENVR111.zip",
       "published": "2026-12-27T07:05:00Z",
+      "updated": "2026-12-30T00:00:00Z",
       "bytes": 954665,
-      "sha256": "0c091fc6a2d6320cb40aafed360da848a9cb9c52a0bcfc50bbe59f238086524a",
-      "updated": "2026-12-30T00:00:00Z"
+      "sha256": "0c091fc6a2d6320cb40aafed360da848a9cb9c52a0bcfc50bbe59f238086524a"
     },
     {
       "id": "event-horizon",
@@ -217,9 +217,9 @@
       "license": "Educational hydrology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/HYDR311.zip",
       "published": "2026-12-27T07:05:00Z",
+      "updated": "2026-12-30T00:00:00Z",
       "bytes": 594626,
-      "sha256": "ffd10361cd101cbcdc69bdd8ded6db6b3641b914467db3d3c1d8862081715ac4",
-      "updated": "2026-12-30T00:00:00Z"
+      "sha256": "ffd10361cd101cbcdc69bdd8ded6db6b3641b914467db3d3c1d8862081715ac4"
     },
     {
       "id": "mossy-moonbase",
@@ -290,9 +290,9 @@
       "license": "Educational urban and regional planning curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/PLAN121.zip",
       "published": "2026-12-27T07:05:00Z",
+      "updated": "2026-12-30T00:00:00Z",
       "bytes": 402603,
-      "sha256": "601a30aa8273a2c0ef69fae67d0793c7e64092012034b27e7d4e148c25487733",
-      "updated": "2026-12-30T00:00:00Z"
+      "sha256": "601a30aa8273a2c0ef69fae67d0793c7e64092012034b27e7d4e148c25487733"
     },
     {
       "id": "prism-nebula",

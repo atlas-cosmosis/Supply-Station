@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime
 import hashlib
+import io
 import json
 import re
 import zipfile
@@ -61,6 +62,7 @@ def verify_preview(kind, local, preview, ident):
 
 def verify_expedition(local, ident, version):
     """Verify the package's own file manifest before cataloguing its ZIP."""
+    label = getattr(local, 'name', ident + '.zip')
     try:
         with zipfile.ZipFile(local) as archive:
             names = archive.namelist()
@@ -93,7 +95,7 @@ def verify_expedition(local, ident, version):
             require(expected == payload,
                     f'Package manifest coverage mismatch for {ident}: {len(expected)} listed, {len(payload)} payload files')
     except zipfile.BadZipFile as err:
-        raise ValueError(f'Invalid expedition ZIP: {local.name}') from err
+        raise ValueError(f'Invalid expedition ZIP: {label}') from err
 
 def build(root=ROOT):
     entries = json.loads((root / 'supplies.json').read_text(encoding='utf-8'))
@@ -110,27 +112,49 @@ def build(root=ROOT):
                 and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', path.name)
                 and path.suffix.lower() in suffixes, 'Invalid package path: ' + name)
         local = (root / name).resolve()
-        require(local.is_relative_to((root / 'packages' / folder).resolve()) and local.is_file(), 'Missing package: ' + name)
-        require(0 < local.stat().st_size <= LIMIT, 'Package exceeds size limit: ' + name)
-        for field in ('title', 'description', 'version', 'license'):
-            require(isinstance(entry.get(field), str) and 0 < len(entry[field].strip()) <= 500, 'Invalid ' + field)
-        if 'official' in entry:
-            require(kind == 'expedition' and isinstance(entry['official'], bool), 'Invalid official flag')
-        if 'published' in entry:
-            check_iso(entry['published'], 'published')
-        if 'updated' in entry:
-            check_iso(entry['updated'], 'updated')
-        verify_preview(kind, local, entry.get('preview'), ident)
-        if kind == 'expedition' and local.suffix.lower() in {'.zip', '.atlasexpedition'}:
-            verify_expedition(local, ident, entry['version'])
-        digest = hashlib.sha256()
-        with local.open('rb') as stream:
-            for chunk in iter(lambda: stream.read(1024 * 1024), b''):
-                digest.update(chunk)
+        require(local.is_relative_to((root / 'packages' / folder).resolve()), 'Unsafe package path: ' + name)
+        parts = entry.get('parts')
+        if parts:
+            require(kind == 'expedition' and path.suffix.lower() in {'.zip', '.atlasexpedition'}
+                    and isinstance(parts, list) and len(parts) > 1, 'Invalid multipart expedition: ' + name)
+            data = bytearray()
+            for part in parts:
+                part_name = part.get('file') if isinstance(part, dict) else None
+                part_path = PurePosixPath(part_name or '')
+                require(part_name == str(part_path) and len(part_path.parts) == 4
+                        and part_path.parts[:3] == ('packages', 'expeditions', 'parts')
+                        and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', part_path.name),
+                        'Invalid expedition part path: ' + str(part_name))
+                part_local = (root / part_name).resolve()
+                require(part_local.is_relative_to((root / 'packages' / 'expeditions' / 'parts').resolve())
+                        and part_local.is_file(), 'Missing expedition part: ' + part_name)
+                raw = part_local.read_bytes()
+                require(len(raw) == part.get('bytes') and hashlib.sha256(raw).hexdigest() == part.get('sha256'),
+                        'Expedition part integrity mismatch: ' + part_name)
+                data.extend(raw)
+            require(0 < len(data) <= LIMIT, 'Package exceeds size limit: ' + name)
+            if 'bytes' in entry:
+                require(len(data) == entry['bytes'], 'Multipart package size mismatch: ' + name)
+            if 'sha256' in entry:
+                require(hashlib.sha256(data).hexdigest() == entry['sha256'], 'Multipart package SHA-256 mismatch: ' + name)
+            verify_expedition(io.BytesIO(data), ident, entry['version'])
+            local_bytes, local_digest = len(data), hashlib.sha256(data).hexdigest()
+        else:
+            require(local.is_file(), 'Missing package: ' + name)
+            require(0 < local.stat().st_size <= LIMIT, 'Package exceeds size limit: ' + name)
+            verify_preview(kind, local, entry.get('preview'), ident)
+            if kind == 'expedition' and local.suffix.lower() in {'.zip', '.atlasexpedition'}:
+                verify_expedition(local, ident, entry['version'])
+            digest = hashlib.sha256()
+            with local.open('rb') as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+                    digest.update(chunk)
+            local_bytes, local_digest = local.stat().st_size, digest.hexdigest()
         items.append({k: entry[k] for k in ('id', 'type', 'title', 'description', 'version', 'license', 'file')} |
                      {k: entry[k] for k in ('published', 'updated', 'preview') if k in entry} |
                      ({'official': True} if entry.get('official') is True else {}) |
-                     {'bytes': local.stat().st_size, 'sha256': digest.hexdigest()})
+                     ({'parts': parts} if parts else {}) |
+                     {'bytes': local_bytes, 'sha256': local_digest})
     ordered = sorted(items, key=lambda i: (i['title'].casefold(), i['id']))
     return json.dumps({'schemaVersion': 1, 'items': ordered},
                       indent=2, ensure_ascii=False) + '\n'

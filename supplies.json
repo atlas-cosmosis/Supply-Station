@@ -8,7 +8,69 @@
     "license": "OpenStax Anatomy and Physiology 2e (CC BY-NC-SA 4.0) and BodyParts3D (CC BY-SA 2.1 Japan / CC BY 4.0).",
     "file": "packages/expeditions/ANAT101.zip",
     "published": "2026-12-26T00:00:00Z",
-    "updated": "2026-12-30T00:00:00Z"
+    "updated": "2026-12-30T00:00:00Z",
+    "parts": [
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-00",
+        "bytes": 4194304,
+        "sha256": "0e1dab0b334c9cd8f3d3ab344e1668607e58f9ed2b32c751ecea1a4f7f57e281"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-01",
+        "bytes": 4194304,
+        "sha256": "1d4beb425fc855cc5e417ffabcf32aa2006fe50355eeced555af5896e13cd7ee"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-02",
+        "bytes": 4194304,
+        "sha256": "c2d6135e4991e78d38d591d80946805e4f3f6a47a04a89089736999310aeb148"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-03",
+        "bytes": 4194304,
+        "sha256": "34f72bd09c1d55f4fe2fc3a953f63d0c927b581dddbdc77c538d53d2622f0380"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-04",
+        "bytes": 4194304,
+        "sha256": "addbe2c4a335881e081f7fdc9bd23bc846d6032d7c517b80e966b89ba8826e7d"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-05",
+        "bytes": 4194304,
+        "sha256": "2cc70c27c80da7791afcef3aa1314e7d44be58d8cc11aa2d9bad765179d35026"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-06",
+        "bytes": 4194304,
+        "sha256": "07ef88e71855340d050e52572f122d5112fa064cf62ffba9e5a442f586263274"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-07",
+        "bytes": 4194304,
+        "sha256": "ae5c57c6c811c045c80b13568be2b983ccf9d5233e6894af86c4373d9e1a0d23"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-08",
+        "bytes": 4194304,
+        "sha256": "f88ee5f2f1e72ffc8350d9d8f06fe54f861b953e3c0b872e2ad80dda7049dd83"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-09",
+        "bytes": 4194304,
+        "sha256": "151590969a96f855cdfede87a165a770271bfeaa7169676da93a18121bc08a74"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-10",
+        "bytes": 4194304,
+        "sha256": "f2fc1fbb51e2a381feb16f06fa56e3e388a13b802c8534415bcd80e76f9aa4c8"
+      },
+      {
+        "file": "packages/expeditions/parts/ANAT101.zip.part-11",
+        "bytes": 944978,
+        "sha256": "e477c34431202a2688ce4ee32827b014864babc1078c6b60de3d8c81f7d67a7b"
+      }
+    ]
   },
   {
     "id": "astr101",
