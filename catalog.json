@@ -15,6 +15,20 @@
       "sha256": "bd4f6551b1a7733f606cf892504fb064a9a5a27a8facec4787c446335b7f8d29"
     },
     {
+      "id": "astr101",
+      "type": "expedition",
+      "title": "ASTR101: Space & Solar System Basics",
+      "description": "Recommended for ages 7+; parents and caregivers decide whether the course suits their learner. Explore 8 themed worlds with 64 Explore and 64 Hardmode lessons, plus four exclusive learning games. Includes family-friendly safety guidance for observing the Sun. Requires Atlas Cosmosis 4.5.6 or later.",
+      "version": "4.4.5",
+      "license": "Original Atlas Cosmosis course content and author-generated artwork; NASA, ESA and Australian Space Agency references are listed in SOURCES_AND_LICENSES.txt.",
+      "file": "packages/expeditions/ASTR101.zip",
+      "published": "2026-12-29T21:40:00Z",
+      "updated": "2026-12-29T21:40:00Z",
+      "official": true,
+      "bytes": 375170,
+      "sha256": "dd9eb9db7c4eb42826fa0b8d6f0a2d2843b89e81db1469862618b93f195c6bc7"
+    },
+    {
       "id": "astro-hits",
       "type": "music",
       "title": "Astro Hits",

@@ -114,6 +114,8 @@ def build(root=ROOT):
         require(0 < local.stat().st_size <= LIMIT, 'Package exceeds size limit: ' + name)
         for field in ('title', 'description', 'version', 'license'):
             require(isinstance(entry.get(field), str) and 0 < len(entry[field].strip()) <= 500, 'Invalid ' + field)
+        if 'official' in entry:
+            require(kind == 'expedition' and isinstance(entry['official'], bool), 'Invalid official flag')
         if 'published' in entry:
             check_iso(entry['published'], 'published')
         if 'updated' in entry:
@@ -127,6 +129,7 @@ def build(root=ROOT):
                 digest.update(chunk)
         items.append({k: entry[k] for k in ('id', 'type', 'title', 'description', 'version', 'license', 'file')} |
                      {k: entry[k] for k in ('published', 'updated', 'preview') if k in entry} |
+                     ({'official': True} if entry.get('official') is True else {}) |
                      {'bytes': local.stat().st_size, 'sha256': digest.hexdigest()})
     ordered = sorted(items, key=lambda i: (i['title'].casefold(), i['id']))
     return json.dumps({'schemaVersion': 1, 'items': ordered},
