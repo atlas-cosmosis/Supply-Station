@@ -3,6 +3,12 @@
 A static catalogue for published expeditions, music and themes. The site runs
 on GitHub Pages from the root of main. It has no server, accounts or AI API.
 
+
+## Expedition authoring
+
+Use [`docs/EXPEDITION_AUTHORING_AND_RELEASE_CHECKLIST.md`](docs/EXPEDITION_AUTHORING_AND_RELEASE_CHECKLIST.md) when building or publishing an expedition. It covers version ownership, complete package manifests, catalogue hashes, host pins and release verification.
+
+
 ## Publish a pack
 
 1. Put the finished, tested pack in the matching folder under packages.

@@ -4,6 +4,7 @@ from datetime import datetime
 import hashlib
 import json
 import re
+import zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -58,6 +59,42 @@ def verify_preview(kind, local, preview, ident):
             require(set(preview.keys()) <= {'version', 'layout', 'emblem', 'base', 'light'},
                     f'Unexpected music preview fields for {ident}')
 
+def verify_expedition(local, ident, version):
+    """Verify the package's own file manifest before cataloguing its ZIP."""
+    try:
+        with zipfile.ZipFile(local) as archive:
+            names = archive.namelist()
+            require(len(names) == len(set(names)), f'Duplicate paths in expedition ZIP: {local.name}')
+            manifests = [n for n in names if n == 'Package.json' or n.endswith('/Package.json')]
+            require(len(manifests) == 1, f'Expected exactly one Package.json in {local.name}')
+            manifest_path = manifests[0]
+            root = manifest_path.rsplit('/', 1)[0] + '/' if '/' in manifest_path else ''
+            package = json.loads(archive.read(manifest_path).decode('utf-8'))
+            require(str(package.get('id', '')).casefold() == ident.casefold(),
+                    f'Expedition id mismatch: catalogue {ident}, ZIP {package.get("id")}')
+            require(str(package.get('version', '')) == version,
+                    f'Expedition version mismatch for {ident}: catalogue {version}, ZIP {package.get("version")}')
+            records = package.get('files')
+            require(isinstance(records, dict) and records, f'Missing file records in {manifest_path}')
+            expected = set()
+            for relative, record in records.items():
+                rel = PurePosixPath(relative)
+                require(not rel.is_absolute() and '..' not in rel.parts and relative == str(rel),
+                        f'Unsafe manifest path in {ident}: {relative}')
+                path = root + relative
+                require(path in names and not path.endswith('/'), f'Missing package file {ident}:{relative}')
+                data = archive.read(path)
+                require(isinstance(record, dict) and len(data) == record.get('size'),
+                        f'Package size mismatch {ident}:{relative}')
+                require(hashlib.sha256(data).hexdigest() == record.get('sha256'),
+                        f'Package SHA-256 mismatch {ident}:{relative}')
+                expected.add(path)
+            payload = {n for n in names if n.startswith(root) and not n.endswith('/') and n != manifest_path}
+            require(expected == payload,
+                    f'Package manifest coverage mismatch for {ident}: {len(expected)} listed, {len(payload)} payload files')
+    except zipfile.BadZipFile as err:
+        raise ValueError(f'Invalid expedition ZIP: {local.name}') from err
+
 def build(root=ROOT):
     entries = json.loads((root / 'supplies.json').read_text(encoding='utf-8'))
     require(isinstance(entries, list), 'supplies.json must contain a list')
@@ -82,6 +119,8 @@ def build(root=ROOT):
         if 'updated' in entry:
             check_iso(entry['updated'], 'updated')
         verify_preview(kind, local, entry.get('preview'), ident)
+        if kind == 'expedition' and local.suffix.lower() in {'.zip', '.atlasexpedition'}:
+            verify_expedition(local, ident, entry['version'])
         digest = hashlib.sha256()
         with local.open('rb') as stream:
             for chunk in iter(lambda: stream.read(1024 * 1024), b''):
