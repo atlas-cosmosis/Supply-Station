@@ -66,9 +66,9 @@ def verify_expedition(local, ident, version):
     try:
         with zipfile.ZipFile(local) as archive:
             names = archive.namelist()
-            require(len(names) == len(set(names)), f'Duplicate paths in expedition ZIP: {local.name}')
+            require(len(names) == len(set(names)), f'Duplicate paths in expedition ZIP: {label}')
             manifests = [n for n in names if n == 'Package.json' or n.endswith('/Package.json')]
-            require(len(manifests) == 1, f'Expected exactly one Package.json in {local.name}')
+            require(len(manifests) == 1, f'Expected exactly one Package.json in {label}')
             manifest_path = manifests[0]
             root = manifest_path.rsplit('/', 1)[0] + '/' if '/' in manifest_path else ''
             package = json.loads(archive.read(manifest_path).decode('utf-8'))
