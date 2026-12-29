@@ -19,14 +19,14 @@
       "type": "expedition",
       "title": "ASTR101: Space & Solar System Basics",
       "description": "Recommended for ages 7+; parents and caregivers decide whether the course suits their learner. Explore 8 themed worlds with 64 Explore and 64 Hardmode lessons, plus four exclusive learning games. Includes family-friendly safety guidance for observing the Sun. Requires Atlas Cosmosis 4.5.6 or later.",
-      "version": "4.4.5",
+      "version": "4.4.6",
       "license": "Original Atlas Cosmosis course content and author-generated artwork; NASA, ESA and Australian Space Agency references are listed in SOURCES_AND_LICENSES.txt.",
       "file": "packages/expeditions/ASTR101.zip",
       "published": "2026-12-29T21:40:00Z",
-      "updated": "2026-12-29T21:40:00Z",
+      "updated": "2026-12-30T00:00:00Z",
       "official": true,
-      "bytes": 375170,
-      "sha256": "dd9eb9db7c4eb42826fa0b8d6f0a2d2843b89e81db1469862618b93f195c6bc7"
+      "bytes": 1086462,
+      "sha256": "b6be4609fa055b1bee9b18cd10aa0c9526623fdc012b65050d24c0581898cf77"
     },
     {
       "id": "astro-hits",
@@ -88,6 +88,19 @@
       "published": "2026-12-27T07:05:00Z",
       "bytes": 471798,
       "sha256": "907b903485ea5e81d010c932a4d7ff50b39d5684cd66776c46f1b59a11bdddf5"
+    },
+    {
+      "id": "engt237",
+      "type": "expedition",
+      "title": "ENGT237: Local Environmental Infrastructure",
+      "description": "Explore 10 themed worlds across 100 Explore and 100 Hardmode lessons, plus four exclusive games covering water, wastewater, stormwater, waste, environmental regulation and community resilience. Requires Atlas Cosmosis 4.5.6 or later.",
+      "version": "4.0.1",
+      "license": "Personal educational use within Atlas Cosmosis; see SOURCES_AND_LICENSES.txt in the package.",
+      "file": "packages/expeditions/ENGT237.zip",
+      "published": "2026-12-30T00:00:00Z",
+      "updated": "2026-12-30T00:00:00Z",
+      "bytes": 669339,
+      "sha256": "9c4b9a7f0a3499adaabb1ce1c85fc4d9749abff248647f873896ad1e7c69ddcc"
     },
     {
       "id": "envr111",
