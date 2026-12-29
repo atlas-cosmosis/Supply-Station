@@ -114,6 +114,7 @@ function thumb(x){
  wrap.append(img);
  return wrap;
 }
+async function downloadParts(x,a){const label=a.textContent;a.setAttribute('aria-busy','true');try{const chunks=[];for(let i=0;i<x.parts.length;i++){const p=x.parts[i];a.textContent='Downloading part '+(i+1)+' of '+x.parts.length+'…';const r=await fetch('./'+p.file+'?v='+p.sha256.slice(0,12),{cache:'no-cache'});if(!r.ok)throw Error('Part '+(i+1)+' download failed ('+r.status+').');const b=await r.arrayBuffer();if(b.byteLength!==p.bytes)throw Error('Part '+(i+1)+' has an unexpected size.');const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('');if(h!==p.sha256)throw Error('Part '+(i+1)+' failed its integrity check.');chunks.push(b)}a.textContent='Checking expedition…';const blob=new Blob(chunks,{type:'application/zip'});if(blob.size!==x.bytes)throw Error('Assembled expedition size mismatch.');const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');if(h!==x.sha256)throw Error('Assembled expedition integrity check failed.');const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.file.split('/').pop();document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);a.textContent='Download started'}catch(e){a.textContent='Download failed · Retry';a.title=e.message}finally{a.removeAttribute('aria-busy');setTimeout(()=>{if(a.isConnected)a.textContent=label},5000)}}
 function render(){
  if(!all)return;
  list.replaceChildren();
@@ -131,7 +132,7 @@ function render(){
   add(more,'p',x.license);add(more,'code','SHA-256 '+x.sha256);
   const size=x.bytes<1000?x.bytes+' B':x.bytes<1e6?Math.ceil(x.bytes/1000)+' KB':(x.bytes/1e6).toFixed(1)+' MB';
   const a=add(card,'a','Download ↓ · '+size);
-  a.href='./'+x.file+'?v='+x.sha256.slice(0,12);a.download=x.file.split('/').pop();a.className='download';
+  a.href='./'+x.file+'?v='+x.sha256.slice(0,12);a.download=x.file.split('/').pop();a.className='download';if(x.parts)a.addEventListener('click',event=>{event.preventDefault();downloadParts(x,a)});
   a.setAttribute('aria-label','Download '+x.title+' · '+size);
  }
 }
@@ -142,7 +143,7 @@ for(const b of document.querySelectorAll('button'))b.onclick=()=>{
 };
 search.oninput=render;
 fetch('./catalog.json?release=400c8',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
- if(data.schemaVersion!==1||!Array.isArray(data.items)||!data.items.every(x=>Object.hasOwn(kinds,x.type)&&x.file.startsWith('packages/'+kinds[x.type]+'/')&&/^packages\/[a-z]+\/[A-Za-z0-9][\w.-]*$/.test(x.file)&&/^[a-f0-9]{64}$/.test(x.sha256)))throw Error();
+ if(data.schemaVersion!==1||!Array.isArray(data.items)||!data.items.every(x=>Object.hasOwn(kinds,x.type)&&x.file.startsWith('packages/'+kinds[x.type]+'/')&&/^packages\/[a-z]+\/[A-Za-z0-9][\w.-]*$/.test(x.file)&&/^[a-f0-9]{64}$/.test(x.sha256)&&(!x.parts||(Array.isArray(x.parts)&&x.parts.length>1&&x.parts.every(p=>/^packages\/expeditions\/parts\/[A-Za-z0-9][\w.-]*$/.test(p.file)&&Number.isSafeInteger(p.bytes)&&p.bytes>0&&/^[a-f0-9]{64}$/.test(p.sha256))))))throw Error();
  all=data.items;render();
 }).catch(()=>{info.textContent='Catalogue unavailable. Check your connection and reload.'});
 
