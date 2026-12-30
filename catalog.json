@@ -85,10 +85,10 @@
       "license": "Original Atlas Cosmosis course content and author-generated artwork; NASA, ESA and Australian Space Agency references are listed in SOURCES_AND_LICENSES.txt.",
       "file": "packages/expeditions/ASTR101.zip",
       "published": "2026-12-29T21:40:00Z",
-      "updated": "2026-12-30T00:00:00Z",
+      "updated": "2026-12-30T03:00:00Z",
       "official": true,
-      "bytes": 1086458,
-      "sha256": "aeb88ad05e805464d9b24850076eb75bd642afe442d15382736560fb87c3f320"
+      "bytes": 1087407,
+      "sha256": "ebe71df66ca09a02befe4b51213281c7f3a4125e3903b04b195a3c304c271ee9"
     },
     {
       "id": "astro-hits",
@@ -217,9 +217,10 @@
       "license": "Educational hydrology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/HYDR311.zip",
       "published": "2026-12-27T07:05:00Z",
-      "updated": "2026-12-30T00:00:00Z",
-      "bytes": 594626,
-      "sha256": "ffd10361cd101cbcdc69bdd8ded6db6b3641b914467db3d3c1d8862081715ac4"
+      "updated": "2026-12-30T03:00:00Z",
+      "bytes": 594695,
+      "sha256": "6c9016adcde454452a546dd561b7683f657b5bf1e978ded639af188329add0e5",
+      "official": true
     },
     {
       "id": "mossy-moonbase",
@@ -290,9 +291,10 @@
       "license": "Educational urban and regional planning curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/PLAN121.zip",
       "published": "2026-12-27T07:05:00Z",
-      "updated": "2026-12-30T00:00:00Z",
-      "bytes": 402603,
-      "sha256": "601a30aa8273a2c0ef69fae67d0793c7e64092012034b27e7d4e148c25487733"
+      "updated": "2026-12-30T03:00:00Z",
+      "bytes": 402246,
+      "sha256": "5e6f91fa2ba2956702b8c4adee812fd9ac7206ec23d08d976fa30f48caa4350a",
+      "official": true
     },
     {
       "id": "prism-nebula",
