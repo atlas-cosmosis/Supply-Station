@@ -280,21 +280,21 @@
       "license": "CC BY-NC-SA 4.0",
       "file": "packages/expeditions/GEO101.zip",
       "audience": "Recommended 7+ · family choice",
+      "summary": "Explore geography, mapping, landscapes and cultures across eight themed worlds.",
       "themes": [
         "Geography",
         "Maps",
         "Cultures"
       ],
+      "worlds": 8,
+      "exploreLessons": 64,
+      "hardmodeLessons": 64,
+      "games": 4,
       "cover": "assets/covers/GEO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
       "bytes": 1265940,
-      "sha256": "3921f1c18770074ff5045ed24a1c259b7322ac15da0503f69239ed1472cd570a",
-      "summary": "Explore geography, mapping, landscapes and cultures across eight themed worlds.",
-      "worlds": 8,
-      "exploreLessons": 64,
-      "hardmodeLessons": 64,
-      "games": 4
+      "sha256": "3921f1c18770074ff5045ed24a1c259b7322ac15da0503f69239ed1472cd570a"
     },
     {
       "id": "hydr311",
