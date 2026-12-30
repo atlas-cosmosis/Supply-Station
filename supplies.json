@@ -70,21 +70,48 @@
         "bytes": 944978,
         "sha256": "e477c34431202a2688ce4ee32827b014864babc1078c6b60de3d8c81f7d67a7b"
       }
-    ]
+    ],
+    "audience": "First year university",
+    "summary": "A structured introduction to human anatomy and physiology, with interactive models and practice.",
+    "themes": [
+      "Anatomy",
+      "Physiology",
+      "Human body"
+    ],
+    "worlds": 12,
+    "exploreLessons": 120,
+    "hardmodeLessons": 120,
+    "games": 5,
+    "cover": "assets/covers/ANAT101.webp",
+    "requires": "Atlas Cosmosis 4.4 or later"
   },
   {
     "id": "astr101",
     "type": "expedition",
     "title": "ASTR101: Space & Solar System Basics",
     "description": "Recommended for ages 7+; parents and caregivers decide whether the course suits their learner. Explore 8 themed worlds with 64 Explore and 64 Hardmode lessons, plus four exclusive learning games. Includes family-friendly safety guidance for observing the Sun. Requires Atlas Cosmosis 4.5.6 or later.",
-    "version": "1.0.0",
+    "version": "4.4.8",
     "license": "Original Atlas Cosmosis course content and author-generated artwork; NASA, ESA and Australian Space Agency references are listed in SOURCES_AND_LICENSES.txt.",
     "file": "packages/expeditions/ASTR101.zip",
     "official": true,
     "published": "2026-12-29T21:40:00Z",
-    "updated": "2026-12-30T03:00:00Z",
+    "updated": "2026-12-30T09:30:00Z",
     "bytes": 1087407,
-    "sha256": "ebe71df66ca09a02befe4b51213281c7f3a4125e3903b04b195a3c304c271ee9"
+    "sha256": "ebe71df66ca09a02befe4b51213281c7f3a4125e3903b04b195a3c304c271ee9",
+    "audience": "Recommended 7+ · family choice",
+    "summary": "A beginner friendly tour of space, the Solar System and safe skywatching.",
+    "themes": [
+      "Space science",
+      "Planets",
+      "Skywatching"
+    ],
+    "worlds": 8,
+    "exploreLessons": 64,
+    "hardmodeLessons": 64,
+    "games": 4,
+    "cover": "assets/covers/ASTR101.webp",
+    "safety": "Includes family friendly guidance for observing the Sun.",
+    "requires": "Atlas Cosmosis 4.5.6 or later"
   },
   {
     "id": "astro-hits",
@@ -132,6 +159,33 @@
     }
   },
   {
+    "id": "dino101",
+    "type": "expedition",
+    "title": "Dinosaurs, Fossils & Deep Time",
+    "courseCode": "DINO101",
+    "version": "1.0.2",
+    "official": true,
+    "minAge": "7+",
+    "summary": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
+    "file": "packages/expeditions/DINO101.zip",
+    "bytes": 2825693,
+    "sha256": "66f52019afe3feec2a224257869cd52ad87828dda6e4a24cbecdb1ea11b0040a",
+    "manifestSha256": "88bade65985f9cacf7211a8e4e13907d415b8a1927e09d70129479753703120f",
+    "cover": "assets/covers/DINO101.webp",
+    "description": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
+    "license": "See DINO101/SOURCES_AND_LICENSES.txt for source and asset records.",
+    "audience": "Recommended 7+ · family choice",
+    "themes": [
+      "Dinosaurs",
+      "Fossils",
+      "Deep time"
+    ],
+    "worlds": 8,
+    "exploreLessons": 64,
+    "hardmodeLessons": 64,
+    "games": 4
+  },
+  {
     "id": "ecol101",
     "type": "expedition",
     "title": "ECOL101: Living Systems & Ecology",
@@ -140,29 +194,42 @@
     "license": "Educational ecology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
     "file": "packages/expeditions/ECOL101.zip",
     "published": "2026-12-27T07:05:00Z",
-    "updated": "2026-12-30T00:00:00Z"
-  },
-  {
-    "id": "engt237",
-    "type": "expedition",
-    "title": "ENGT237: Local Environmental Infrastructure",
-    "description": "Explore 10 themed worlds across 100 Explore and 100 Hardmode lessons, plus four exclusive games covering water, wastewater, stormwater, waste, environmental regulation and community resilience. Requires Atlas Cosmosis 4.5.6 or later.",
-    "version": "1.0.0",
-    "license": "Personal educational use within Atlas Cosmosis; see SOURCES_AND_LICENSES.txt in the package.",
-    "file": "packages/expeditions/ENGT237.zip",
-    "published": "2026-12-30T00:00:00Z",
-    "updated": "2026-12-30T00:00:00Z"
+    "updated": "2026-12-30T00:00:00Z",
+    "summary": "Explore ecological systems, species relationships and environmental field practice.",
+    "themes": [
+      "Ecology",
+      "Biodiversity",
+      "Field studies"
+    ],
+    "worlds": 12,
+    "exploreLessons": 120,
+    "hardmodeLessons": 120,
+    "games": 4,
+    "cover": "assets/covers/ECOL101.webp",
+    "requires": "Atlas Cosmosis 4.4 or later"
   },
   {
     "id": "envr111",
     "type": "expedition",
     "title": "ENVR111: Planet Under Pressure",
     "description": "Investigate environmental systems and climate challenges across 12 worlds, 120 Base and 120 Hardmode lessons, and five exclusive games (Carbon Corridor, Cosmos World News, Greenwash Detector, Offset Syndicate, and Trophic Pulse). Requires Atlas Cosmosis 4.4 or later.",
-    "version": "1.0.0",
+    "version": "4.4.2",
     "license": "Educational environmental science curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
     "file": "packages/expeditions/ENVR111.zip",
     "published": "2026-12-27T07:05:00Z",
-    "updated": "2026-12-30T00:00:00Z"
+    "updated": "2026-12-30T09:30:00Z",
+    "summary": "Investigate environmental systems, climate challenges and sustainability decisions.",
+    "themes": [
+      "Environment",
+      "Climate",
+      "Sustainability"
+    ],
+    "worlds": 12,
+    "exploreLessons": 120,
+    "hardmodeLessons": 120,
+    "games": 5,
+    "requires": "Atlas Cosmosis 4.4 or later",
+    "cover": "assets/covers/ENVR111.webp"
   },
   {
     "id": "event-horizon",
@@ -193,6 +260,25 @@
     }
   },
   {
+    "id": "geo101",
+    "type": "expedition",
+    "official": true,
+    "title": "GEO101: World Geography & Cultures",
+    "description": "Recommended for ages 7+; parents and caregivers decide whether the course suits their learner. Explore 8 themed worlds with 64 Explore and 64 Deep Dive lessons, plus four exclusive learning games (CWN: World Desk, Trade Wind Runner, Atlas Quest, and Passport Sort). Requires Atlas Cosmosis 4.5.6 or later.",
+    "version": "1.0.2",
+    "license": "CC BY-NC-SA 4.0",
+    "file": "packages/expeditions/GEO101.zip",
+    "bytes": 1196940,
+    "sha256": "21583a7e10b3328df4eccd41aefd095784d04cfec556a51f00f31a7a488288c5",
+    "audience": "Recommended 7+ · family choice",
+    "themes": [
+      "Geography",
+      "Maps",
+      "Cultures"
+    ],
+    "cover": "assets/covers/GEO101.webp"
+  },
+  {
     "id": "hydr311",
     "type": "expedition",
     "title": "HYDR311: Basin to Coast",
@@ -204,7 +290,32 @@
     "updated": "2026-12-30T03:00:00Z",
     "bytes": 594695,
     "sha256": "6c9016adcde454452a546dd561b7683f657b5bf1e978ded639af188329add0e5",
-    "official": true
+    "official": true,
+    "summary": "Follow water through catchments, rivers and coastal systems.",
+    "themes": [
+      "Hydrology",
+      "Catchments",
+      "Coasts"
+    ],
+    "worlds": 12,
+    "exploreLessons": 120,
+    "hardmodeLessons": 120,
+    "games": 5,
+    "cover": "assets/covers/HYDR311.webp",
+    "requires": "Atlas Cosmosis 4.4 or later"
+  },
+  {
+    "id": "infr237",
+    "type": "expedition",
+    "title": "INFR237: Local Environmental Infrastructure",
+    "description": "Explore 10 themed worlds across 100 Explore and 100 Hardmode lessons, plus four exclusive games covering water, wastewater, stormwater, waste, environmental regulation and community resilience. Requires Atlas Cosmosis 4.5.7 or later.",
+    "version": "1.0.1",
+    "license": "Personal educational use within Atlas Cosmosis; see SOURCES_AND_LICENSES.txt in the package.",
+    "file": "packages/expeditions/INFR237.zip",
+    "published": "2026-12-30T00:00:00Z",
+    "updated": "2026-12-30T09:30:00Z",
+    "cover": "assets/covers/INFR237.webp",
+    "requires": "Atlas Cosmosis 4.5.7 or later"
   },
   {
     "id": "mossy-moonbase",
@@ -274,7 +385,19 @@
     "updated": "2026-12-30T03:00:00Z",
     "bytes": 402246,
     "sha256": "5e6f91fa2ba2956702b8c4adee812fd9ac7206ec23d08d976fa30f48caa4350a",
-    "official": true
+    "official": true,
+    "summary": "Learn how urban and regional planning shapes places, communities and infrastructure.",
+    "themes": [
+      "Planning",
+      "Cities",
+      "Transport"
+    ],
+    "worlds": 10,
+    "exploreLessons": 100,
+    "hardmodeLessons": 100,
+    "games": 4,
+    "cover": "assets/covers/PLAN121.webp",
+    "requires": "Atlas Cosmosis 4.4 or later"
   },
   {
     "id": "prism-nebula",

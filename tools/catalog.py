@@ -151,7 +151,7 @@ def build(root=ROOT):
                     digest.update(chunk)
             local_bytes, local_digest = local.stat().st_size, digest.hexdigest()
         items.append({k: entry[k] for k in ('id', 'type', 'title', 'description', 'version', 'license', 'file')} |
-                     {k: entry[k] for k in ('published', 'updated', 'preview') if k in entry} |
+                     {k: entry[k] for k in ('published', 'updated', 'preview', 'audience', 'summary', 'themes', 'worlds', 'exploreLessons', 'hardmodeLessons', 'games', 'cover', 'safety', 'requires') if k in entry} |
                      ({'official': True} if entry.get('official') is True else {}) |
                      ({'parts': parts} if parts else {}) |
                      {'bytes': local_bytes, 'sha256': local_digest})

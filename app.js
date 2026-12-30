@@ -1,149 +1,141 @@
 'use strict';
-const list=document.querySelector('#list'),search=document.querySelector('input'),info=document.querySelector('#status');
+const list=document.querySelector('#list');
+const search=document.querySelector('#search');
+const info=document.querySelector('#status');
+const topicFilter=document.querySelector('#topicFilter');
+const filterRow=document.querySelector('#filterRow');
 const kinds={expedition:'expeditions',music:'music',theme:'themes'};
-const labels={expedition:'expeditions',music:'Cosmic Radio packs',theme:'themes'};
-const hex6=/^#[0-9a-f]{6}$/i;
-const layouts=new Set(['orbit','dusk','horizon']);
-const themeSkies=new Set(['neon','binary','drift','prism','black','chart','moss','tidal','nebula']);
-const themePresets=new Map([
- ['bi-nary-star',{tokens:['#0e102b','#1c163d','#291e52','#f7f2ff','#d1c1e8','#7d4b94','#f55ca8','#6ea8ff'],ribbon:['#d60270','#9b4f96','#0038a8'],sky:'binary'}],
- ['event-horizon',{tokens:['#000000','#080a0f','#11151f','#f0f4ff','#a9b6cc','#2e3a4d','#7dd3fc','#fbbf24'],ribbon:['#1e293b','#7dd3fc','#818cf8'],sky:'black'}],
- ['mossy-moonbase',{tokens:['#0a1714','#122620','#1b362e','#eef7f2','#b2cfc2','#3f6b5c','#6ee7b7','#fde047'],ribbon:['#2d6a4f','#6ee7b7','#fde047'],sky:'moss'}],
- ['pan-galactic-drift',{tokens:['#0b1526','#13233d','#1c3254','#f4fbff','#b8d4e8','#2e7da8','#ff5ca8','#ffd84d'],ribbon:['#ff218c','#ffd800','#21b1ff'],sky:'drift'}],
- ['prism-nebula',{tokens:['#110f1d','#1c1930','#282342','#fbf8ff','#c9c2df','#62568a','#5ce1e6','#ffd166'],ribbon:['#e40303','#ff8c00','#ffed00','#008026','#24408e','#732982'],sky:'prism'}],
- ['solar-parchment',{tokens:['#fbf6ec','#fffdf8','#f2e8d5','#231b12','#5c4b37','#b89f80','#b54f06','#1d4ed8'],ribbon:['#b54f06','#e09f3e','#1d4ed8'],sky:'chart'}],
- ['synthwave-supernova',{tokens:['#080416','#130b2b','#1e1342','#f3f7ff','#b7c3eb','#5b3296','#00f5d4','#ff2e97'],ribbon:['#ff2e97','#9d4edd','#00f5d4'],sky:'neon'}],
- ['tidal-night',{tokens:['#101829','#142137','#1c2d45','#edf6fc','#b7cadb','#435b73','#99e2df','#ffe08a'],ribbon:['#437be0','#78e3cc','#ffe08a'],sky:'tidal'}]
-]);
-const themeFallback=Object.freeze({tokens:['#11192b','#1a253d','#253452','#eef4fb','#b4c4d8','#4b607a','#7fa6c9','#d4e3f2'],ribbon:['#4b607a','#7fa6c9','#d4e3f2'],sky:'nebula'});
-let all,kind='expedition';
-function add(parent,tag,text){
- const el=document.createElement(tag);
- if(text)el.textContent=text;
- parent.append(el);
- return el;
-}
+const categoryNames={expedition:'expeditions',music:'Cosmic Radio packs',theme:'themes'};
+const heroTitle=document.querySelector('#heroTitle');
+let all=[];
+let kind='expedition';
+let topic='';
 
-// Descriptions support HTTPS links and show the first two sentences by default.
-function descriptionParts(value){
- const links=[];
- const marked=value.replace(/\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)/g,(whole,label,url)=>{
-  try{
-   const parsed=new URL(url);
-   if(parsed.protocol!=='https:'||parsed.username||parsed.password)return whole;
-   const index=links.push({label,url:parsed.href})-1;
-   return '\u0001'+index+'\u0002';
-  }catch{return whole}
- });
- const ends=[...marked.matchAll(/[.!?]+(?=\s|$)/g)];
- if(ends.length>=2){
-  const end=ends[1].index+ends[1][0].length;
-  const tail=marked.slice(end).trim();
-  // A trailing source link belongs with the second sentence.
-  if(tail.replace(/\u0001\d+\u0002/g,'').trim())
-   return {short:marked.slice(0,end),rest:tail,links};
- }
- return {short:marked,rest:'',links};
+function el(parent,tag,content,className){
+ const node=document.createElement(tag);
+ if(content!==undefined&&content!==null)node.textContent=content;
+ if(className)node.className=className;
+ parent.append(node);
+ return node;
 }
-function appendDescriptionText(parent,value,links){
- const marker=/\u0001(\d+)\u0002/g;
- let start=0;
- for(const match of value.matchAll(marker)){
-  parent.append(document.createTextNode(value.slice(start,match.index)));
-  const link=links[Number(match[1])];
-  const a=add(parent,'a',link.label);
-  a.href=link.url;a.rel='noopener noreferrer';a.target='_blank';
-  start=match.index+match[0].length;
- }
- parent.append(document.createTextNode(value.slice(start)));
+function safeSize(bytes){
+ if(bytes<1000)return bytes+' B';
+ if(bytes<1000000)return Math.ceil(bytes/1000)+' KB';
+ return (bytes/1000000).toFixed(1)+' MB';
 }
-function addDescription(parent,value){
- const parts=descriptionParts(value);
- appendDescriptionText(add(parent,'p'),parts.short,parts.links);
- if(parts.rest){
-  const details=add(parent,'details');details.className='descriptionMore';
-  const summary=add(details,'summary','Read more ↓');
-  appendDescriptionText(add(details,'p'),parts.rest,parts.links);
-  details.addEventListener('toggle',()=>{summary.textContent=details.open?'Show less ↑':'Read more ↓'});
- }
+function cleanTitle(title){return title.replace(/^Solar System\s+/i,'');}
+function subjectIcon(item){
+ const icons={astr101:'✦',anat101:'⌁',ecol101:'❋',envr111:'◉',hydr311:'≈',plan121:'⌂'};
+ return icons[item.id]||'✦';
 }
-
-function themeSpec(x){
- const pv=x?.preview;
- if(pv&&Array.isArray(pv.tokens)&&pv.tokens.length===8&&pv.tokens.every(c=>hex6.test(c))){
-  const r=Array.isArray(pv.ribbon)&&pv.ribbon.length>=2&&pv.ribbon.length<=6&&pv.ribbon.every(c=>hex6.test(c))?pv.ribbon:[pv.tokens[6],pv.tokens[7]];
-  const sky=typeof pv.sky==='string'&&themeSkies.has(pv.sky)?pv.sky:x.id==='event-horizon'?'black':x.id==='solar-parchment'?'chart':'nebula';
-  return {tokens:pv.tokens,ribbon:r,sky};
- }
- return themePresets.get(x?.id)||themeFallback;
+function makeArt(item){
+ const art=el(document.createElement('div'),'div',null,'cardArt');
+ art.setAttribute('aria-hidden','true');
+ art.dataset.course=(item.id||'').toLowerCase();
+ const showSubject=()=>{
+  el(art,'span',subjectIcon(item),'courseGlyph');
+  el(art,'span',item.id.toUpperCase(),'courseCode');
+ };
+ if(typeof item.cover==='string'&&/^assets\/covers\/[A-Za-z0-9_-]+\.(webp|png|jpe?g)$/i.test(item.cover)){
+  const img=el(art,'img');img.alt='';img.loading='lazy';img.decoding='async';
+  img.addEventListener('error',()=>{img.remove();showSubject()},{once:true});
+  img.src=item.cover;
+ }else showSubject();
+ return art;
 }
-function thumb(x){
- if(x.type==='theme'){
-  const spec=themeSpec(x),t=spec.tokens,r=spec.ribbon;
-  const tile=document.createElement('span');
-  tile.className='skySample hubThumb';
-  tile.dataset.skyPreview=spec.sky;
-  tile.setAttribute('aria-hidden','true');
-  tile.style.setProperty('--night',t[0]);
-  tile.style.setProperty('--beam',t[6]);
-  tile.style.setProperty('--dot',t[7]);
-  tile.style.setProperty('--ring',t[5]);
-  tile.style.setProperty('--stripe','linear-gradient(90deg,'+r.join(',')+')');
-  tile.append(document.createElement('i'),document.createElement('b'),document.createElement('em'));
-  return tile;
+function addPill(parent,text,kind=''){return el(parent,'span',text,'pill'+(kind?' '+kind:''));}
+function createExpeditionCard(item){
+ const card=el(document.createElement('div'),'article',null,'supplyCard expeditionCard');
+ card.append(makeArt(item));
+ const body=el(card,'div',null,'cardBody');
+ const top=el(body,'div',null,'cardTopline');
+ el(top,'span','EXPEDITION','typeLabel');
+ el(top,'span','v'+item.version+' · '+safeSize(item.bytes),'versionLabel');
+ el(body,'h3',cleanTitle(item.title));
+ if(item.audience)addPill(body,item.audience,'audiencePill');
+ el(body,'p',item.summary||item.description,'cardSummary');
+ if(Array.isArray(item.themes)&&item.themes.length){
+  const tags=el(body,'ul',null,'topicTags');tags.setAttribute('aria-label','Course themes');
+  for(const label of item.themes)addPill(el(tags,'li'),label);
  }
- if(x.type==='music'){
-  const p=x.preview||{};
-  const layout=layouts.has(p.layout)?p.layout:'orbit';
-  const tile=document.createElement('span');
-  tile.className='radioArt '+layout+' hubThumb';
-  tile.setAttribute('aria-hidden','true');
-  tile.style.setProperty('--night',hex6.test(p.base||'')?p.base:'#1c2848');
-  tile.style.setProperty('--beam',hex6.test(p.light||'')?p.light:'#8ee7e2');
-  const icon=document.createElement('img');
-  icon.src='radio.svg';icon.alt='';
-  tile.append(icon);
-  return tile;
- }
- const wrap=document.createElement('span');
- wrap.className='expThumb hubThumb';
- wrap.setAttribute('aria-hidden','true');
- const img=document.createElement('img');
- img.src=x.cover||kind+'.webp';
- img.alt='';
- wrap.append(img);
- return wrap;
+ const stats=el(body,'ul',null,'courseStats');stats.setAttribute('aria-label','Course contents');
+ if(item.worlds)el(stats,'li',item.worlds+' themed worlds');
+ if(item.exploreLessons)el(stats,'li',item.exploreLessons+' Explore lessons');
+ if(item.hardmodeLessons)el(stats,'li',item.hardmodeLessons+' Hardmode lessons');
+ if(item.games)el(stats,'li',item.games+' exclusive games');
+ const details=el(body,'details',null,'cardDetails');
+ el(details,'summary','Course notes and licence');
+ if(item.safety)el(details,'p',item.safety,'safetyNote');
+ el(details,'p',item.description,'fullDescription');
+ el(details,'p',item.license,'licenceText');
+ const footer=el(card,'div',null,'cardAction');
+ const a=el(footer,'a','Download expedition · '+safeSize(item.bytes),'downloadButton');
+ a.href='./'+item.file+'?v='+item.sha256.slice(0,12);a.download=item.file.split('/').pop();a.setAttribute('aria-label','Download '+cleanTitle(item.title)+' · '+safeSize(item.bytes));if(item.parts)a.addEventListener('click',event=>{event.preventDefault();downloadExpedition(item,a);});
+ el(footer,'span','Requires '+(item.requires||'see package notes'),'compatibilityNote');
+ return card;
 }
-async function downloadParts(x,a){const label=a.textContent;a.setAttribute('aria-busy','true');try{const chunks=[];for(let i=0;i<x.parts.length;i++){const p=x.parts[i];a.textContent='Downloading part '+(i+1)+' of '+x.parts.length+'…';const r=await fetch('./'+p.file+'?v='+p.sha256.slice(0,12),{cache:'no-cache'});if(!r.ok)throw Error('Part '+(i+1)+' download failed ('+r.status+').');const b=await r.arrayBuffer();if(b.byteLength!==p.bytes)throw Error('Part '+(i+1)+' has an unexpected size.');const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',b))].map(n=>n.toString(16).padStart(2,'0')).join('');if(h!==p.sha256)throw Error('Part '+(i+1)+' failed its integrity check.');chunks.push(b)}a.textContent='Checking expedition…';const blob=new Blob(chunks,{type:'application/zip'});if(blob.size!==x.bytes)throw Error('Assembled expedition size mismatch.');const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer()))].map(n=>n.toString(16).padStart(2,'0')).join('');if(h!==x.sha256)throw Error('Assembled expedition integrity check failed.');const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=x.file.split('/').pop();document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);a.textContent='Download started'}catch(e){a.textContent='Download failed · Retry';a.title=e.message}finally{a.removeAttribute('aria-busy');setTimeout(()=>{if(a.isConnected)a.textContent=label},5000)}}
+function createSimpleCard(item){
+ const card=el(document.createElement('article'),'article',null,'supplyCard simpleCard');
+ const art=el(card,'div',null,item.type==='music'?'simpleArt radioArt':'simpleArt themeArt');art.setAttribute('aria-hidden','true');
+ el(art,'span',item.type==='music'?'♫':'✦','simpleGlyph');
+ const body=el(card,'div',null,'cardBody');
+ const top=el(body,'div',null,'cardTopline');el(top,'span',item.type==='music'?'COSMIC RADIO':'THEME','typeLabel');el(top,'span','v'+item.version+' · '+safeSize(item.bytes),'versionLabel');
+ el(body,'h3',item.title);el(body,'p',item.description,'cardSummary');
+ el(body,'p',item.license,'smallPrint');
+ const a=el(body,'a','Download · '+safeSize(item.bytes),'downloadButton');a.href='./'+item.file+'?v='+item.sha256.slice(0,12);a.download=item.file.split('/').pop();
+ return card;
+}
+async function downloadExpedition(item,link){
+ const original=link.textContent;link.setAttribute('aria-busy','true');link.setAttribute('aria-disabled','true');
+ try{
+  const chunks=[];
+  for(let i=0;i<item.parts.length;i++){
+   const part=item.parts[i];link.textContent=`Downloading part ${i+1} of ${item.parts.length}…`;
+   const response=await fetch('./'+part.file+'?v='+part.sha256.slice(0,12),{cache:'no-cache'});
+   if(!response.ok)throw new Error(`Part ${i+1} could not be downloaded (${response.status}).`);
+   const bytes=await response.arrayBuffer();
+   if(bytes.byteLength!==part.bytes)throw new Error(`Part ${i+1} has an unexpected size.`);
+   const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+   if(digest!==part.sha256)throw new Error(`Part ${i+1} failed its integrity check.`);
+   chunks.push(bytes);
+  }
+  link.textContent='Checking expedition…';
+  const archive=new Blob(chunks,{type:'application/zip'});
+  if(archive.size!==item.bytes)throw new Error('The assembled expedition has an unexpected size.');
+  const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await archive.arrayBuffer()))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(digest!==item.sha256)throw new Error('The assembled expedition failed its integrity check.');
+  const url=URL.createObjectURL(archive),a=document.createElement('a');a.href=url;a.download=item.file.split('/').pop();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+  link.textContent='Download started';
+ }catch(error){link.textContent='Download failed · Retry';link.title=error.message;}
+ finally{link.removeAttribute('aria-busy');link.removeAttribute('aria-disabled');setTimeout(()=>{if(link.isConnected)link.textContent=original;},5000);}
+}
+function updateTopics(){
+ const values=[...new Set(all.filter(x=>x.type===kind).flatMap(x=>x.themes||[]))].sort((a,b)=>a.localeCompare(b));
+ topicFilter.replaceChildren();const allOption=el(topicFilter,'option','All topics');allOption.value='';
+ values.forEach(v=>{const o=el(topicFilter,'option',v);o.value=v;});
+ topicFilter.value=values.includes(topic)?topic:'';topic=topicFilter.value;
+ filterRow.hidden=kind!=='expedition';
+}
 function render(){
- if(!all)return;
+ if(!all.length)return;
  list.replaceChildren();
- const q=search.value.trim().toLowerCase();
- const matches=all.filter(x=>x.type===kind&&((x.title+' '+x.description).toLowerCase().includes(q)));
- info.textContent=matches.length?matches.length+' pack'+(matches.length===1?'':'s')+' available':q?'No matches. Try a different search.':'No packs in this category yet.';
- for(const x of matches){
-  const card=add(list,'article');
-  card.append(thumb(x));
-  const detail=add(card,'div');
-  const tag=x.type==='music'?'COSMIC RADIO':x.type.toUpperCase();
-  add(detail,'small',tag+'   ·   V'+x.version);
-  add(detail,'h2',x.title);addDescription(detail,x.description);
-  const more=add(detail,'details');add(more,'summary','Licence and checksum');
-  add(more,'p',x.license);add(more,'code','SHA-256 '+x.sha256);
-  const size=x.bytes<1000?x.bytes+' B':x.bytes<1e6?Math.ceil(x.bytes/1000)+' KB':(x.bytes/1e6).toFixed(1)+' MB';
-  const a=add(card,'a','Download ↓ · '+size);
-  a.href='./'+x.file+'?v='+x.sha256.slice(0,12);a.download=x.file.split('/').pop();a.className='download';if(x.parts)a.addEventListener('click',event=>{event.preventDefault();downloadParts(x,a)});
-  a.setAttribute('aria-label','Download '+x.title+' · '+size);
- }
+ const q=search.value.trim().toLocaleLowerCase();
+ const matches=all.filter(x=>x.type===kind&&(!topic||(x.themes||[]).includes(topic))&&(`${x.title} ${x.description} ${x.summary||''} ${(x.themes||[]).join(' ')} ${x.audience||''}`).toLocaleLowerCase().includes(q));
+ info.textContent=matches.length?`${matches.length} ${matches.length===1?'supply':'supplies'} shown`:q||topic?'No matches. Clear a filter or try another search.':'No supplies are listed in this collection yet.';
+ for(const item of matches)list.append(kind==='expedition'?createExpeditionCard(item):createSimpleCard(item));
 }
-for(const b of document.querySelectorAll('button'))b.onclick=()=>{
- kind=b.dataset.kind;
- for(const other of document.querySelectorAll('button'))other.setAttribute('aria-pressed',String(other===b));
- const h1=document.querySelector('.hero h1'),art=document.querySelector('.hero .sky img:last-child');if(h1)h1.textContent=b.textContent;if(art)art.src=kind+'.webp';search.value='';search.placeholder='Search '+labels[kind];render();
-};
-search.oninput=render;
-fetch('./catalog.json?release=400c8',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
- if(data.schemaVersion!==1||!Array.isArray(data.items)||!data.items.every(x=>Object.hasOwn(kinds,x.type)&&x.file.startsWith('packages/'+kinds[x.type]+'/')&&/^packages\/[a-z]+\/[A-Za-z0-9][\w.-]*$/.test(x.file)&&/^[a-f0-9]{64}$/.test(x.sha256)&&(!x.parts||(Array.isArray(x.parts)&&x.parts.length>1&&x.parts.every(p=>/^packages\/expeditions\/parts\/[A-Za-z0-9][\w.-]*$/.test(p.file)&&Number.isSafeInteger(p.bytes)&&p.bytes>0&&/^[a-f0-9]{64}$/.test(p.sha256))))))throw Error();
- all=data.items;render();
-}).catch(()=>{info.textContent='Catalogue unavailable. Check your connection and reload.'});
-
+function setKind(button){
+ kind=button.dataset.kind;topic='';
+ document.querySelectorAll('[data-kind]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ heroTitle.innerHTML=kind==='expedition'?'Choose your next<br><em>cosmic supply.</em>':kind==='music'?'Set the mood<br><em>for the mission.</em>':'Give your journey<br><em>a new look.</em>';
+ search.value='';search.placeholder='Search '+categoryNames[kind];updateTopics();render();
+}
+document.querySelectorAll('[data-kind]').forEach(button=>button.addEventListener('click',()=>setKind(button)));
+search.addEventListener('input',render);
+topicFilter.addEventListener('change',()=>{topic=topicFilter.value;render();});
+fetch('./catalog.json?release=refresh-1',{cache:'no-cache'}).then(response=>{if(!response.ok)throw new Error('catalogue request failed');return response.json();}).then(data=>{
+ const partPath=/^packages\/expeditions\/parts\/[A-Za-z0-9][\w.-]*$/;
+ const safePath=/^packages\/(expeditions|music|themes)\/[A-Za-z0-9][\w.-]*$/;
+ if(data.schemaVersion!==1||!Array.isArray(data.items)||!data.items.every(x=>Object.hasOwn(kinds,x.type)&&safePath.test(x.file)&&/^[a-f0-9]{64}$/.test(x.sha256)&&(!x.parts||(Array.isArray(x.parts)&&x.parts.length>1&&x.parts.every(p=>partPath.test(p.file)&&Number.isSafeInteger(p.bytes)&&p.bytes>0&&/^[a-f0-9]{64}$/.test(p.sha256))))))throw new Error('catalogue data invalid');
+ all=data.items;updateTopics();render();
+}).catch(()=>{info.textContent='Catalogue unavailable. Check your connection and reload.';});
