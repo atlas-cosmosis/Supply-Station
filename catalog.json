@@ -11,6 +11,19 @@
       "file": "packages/expeditions/ANAT101.zip",
       "published": "2026-12-26T00:00:00Z",
       "updated": "2026-12-30T00:00:00Z",
+      "audience": "First year university",
+      "summary": "A structured introduction to human anatomy and physiology, with interactive models and practice.",
+      "themes": [
+        "Anatomy",
+        "Physiology",
+        "Human body"
+      ],
+      "worlds": 12,
+      "exploreLessons": 120,
+      "hardmodeLessons": 120,
+      "games": 5,
+      "cover": "assets/covers/ANAT101.webp",
+      "requires": "Atlas Cosmosis 4.4 or later",
       "parts": [
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-00",
@@ -74,20 +87,7 @@
         }
       ],
       "bytes": 47082322,
-      "sha256": "7d76179ae75076c2293c4967865f50c9825f04d038b1b92456c6b32879c67b0b",
-      "audience": "First year university",
-      "summary": "A structured introduction to human anatomy and physiology, with interactive models and practice.",
-      "themes": [
-        "Anatomy",
-        "Physiology",
-        "Human body"
-      ],
-      "worlds": 12,
-      "exploreLessons": 120,
-      "hardmodeLessons": 120,
-      "games": 5,
-      "cover": "assets/covers/ANAT101.webp",
-      "requires": "Atlas Cosmosis 4.4 or later"
+      "sha256": "7d76179ae75076c2293c4967865f50c9825f04d038b1b92456c6b32879c67b0b"
     },
     {
       "id": "astr101",
@@ -99,9 +99,6 @@
       "file": "packages/expeditions/ASTR101.zip",
       "published": "2026-12-29T21:40:00Z",
       "updated": "2026-12-30T09:30:00Z",
-      "official": true,
-      "bytes": 1760145,
-      "sha256": "6c0aa79ad79a577434ee25c7b8573f56c856faa9c72d3a37b66b8032cd48501f",
       "audience": "Recommended 7+ · family choice",
       "summary": "A beginner friendly tour of space, the Solar System and safe skywatching.",
       "themes": [
@@ -115,7 +112,10 @@
       "games": 4,
       "cover": "assets/covers/ASTR101.webp",
       "safety": "Includes family friendly guidance for observing the Sun.",
-      "requires": "Atlas Cosmosis 4.5.6 or later"
+      "requires": "Atlas Cosmosis 4.5.7 or later",
+      "official": true,
+      "bytes": 1760145,
+      "sha256": "6c0aa79ad79a577434ee25c7b8573f56c856faa9c72d3a37b66b8032cd48501f"
     },
     {
       "id": "astro-hits",
@@ -186,6 +186,7 @@
       "hardmodeLessons": 64,
       "games": 4,
       "cover": "assets/covers/DINO101.webp",
+      "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
       "bytes": 2826212,
       "sha256": "c5843ccb78007a660c33ae28915c17074cb58415607ba59b574e4b7ba68bcd1c"
@@ -200,8 +201,6 @@
       "file": "packages/expeditions/ECOL101.zip",
       "published": "2026-12-27T07:05:00Z",
       "updated": "2026-12-30T00:00:00Z",
-      "bytes": 471234,
-      "sha256": "6c83d81a47c6004ddd73338c47a2e264b1f24f1279b0601333bd9a37599598fe",
       "summary": "Explore ecological systems, species relationships and environmental field practice.",
       "themes": [
         "Ecology",
@@ -213,7 +212,9 @@
       "hardmodeLessons": 120,
       "games": 4,
       "cover": "assets/covers/ECOL101.webp",
-      "requires": "Atlas Cosmosis 4.4 or later"
+      "requires": "Atlas Cosmosis 4.4 or later",
+      "bytes": 471234,
+      "sha256": "6c83d81a47c6004ddd73338c47a2e264b1f24f1279b0601333bd9a37599598fe"
     },
     {
       "id": "envr111",
@@ -225,8 +226,6 @@
       "file": "packages/expeditions/ENVR111.zip",
       "published": "2026-12-27T07:05:00Z",
       "updated": "2026-12-30T09:30:00Z",
-      "bytes": 960768,
-      "sha256": "07dab27f17e9e714c0c032a326f076ccafb3e334c04320f34b5ab9bd28b2e104",
       "summary": "Investigate environmental systems, climate challenges and sustainability decisions.",
       "themes": [
         "Environment",
@@ -238,7 +237,9 @@
       "hardmodeLessons": 120,
       "games": 5,
       "cover": "assets/covers/ENVR111.webp",
-      "requires": "Atlas Cosmosis 4.4 or later"
+      "requires": "Atlas Cosmosis 4.5.7 or later",
+      "bytes": 960768,
+      "sha256": "07dab27f17e9e714c0c032a326f076ccafb3e334c04320f34b5ab9bd28b2e104"
     },
     {
       "id": "event-horizon",
@@ -285,6 +286,7 @@
         "Cultures"
       ],
       "cover": "assets/covers/GEO101.webp",
+      "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
       "bytes": 1265689,
       "sha256": "5335d42d5f51e2c1603d04de5011851ecf41530718b755cfd84220757f8996d9"
@@ -299,9 +301,6 @@
       "file": "packages/expeditions/HYDR311.zip",
       "published": "2026-12-27T07:05:00Z",
       "updated": "2026-12-30T03:00:00Z",
-      "bytes": 594695,
-      "sha256": "6c9016adcde454452a546dd561b7683f657b5bf1e978ded639af188329add0e5",
-      "official": true,
       "summary": "Follow water through catchments, rivers and coastal systems.",
       "themes": [
         "Hydrology",
@@ -313,7 +312,10 @@
       "hardmodeLessons": 120,
       "games": 5,
       "cover": "assets/covers/HYDR311.webp",
-      "requires": "Atlas Cosmosis 4.4 or later"
+      "requires": "Atlas Cosmosis 4.4 or later",
+      "official": true,
+      "bytes": 594695,
+      "sha256": "6c9016adcde454452a546dd561b7683f657b5bf1e978ded639af188329add0e5"
     },
     {
       "id": "infr237",
@@ -325,6 +327,17 @@
       "file": "packages/expeditions/INFR237.zip",
       "published": "2026-12-30T00:00:00Z",
       "updated": "2026-12-30T09:30:00Z",
+      "audience": "Tertiary infrastructure and environmental studies",
+      "summary": "Explore how Australian communities deliver water, manage waste and prepare for floods.",
+      "themes": [
+        "Water infrastructure",
+        "Stormwater",
+        "Environmental compliance"
+      ],
+      "worlds": 10,
+      "exploreLessons": 100,
+      "hardmodeLessons": 100,
+      "games": 4,
       "cover": "assets/covers/INFR237.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "bytes": 2155504,
@@ -400,9 +413,6 @@
       "file": "packages/expeditions/PLAN121.zip",
       "published": "2026-12-27T07:05:00Z",
       "updated": "2026-12-30T03:00:00Z",
-      "bytes": 402246,
-      "sha256": "5e6f91fa2ba2956702b8c4adee812fd9ac7206ec23d08d976fa30f48caa4350a",
-      "official": true,
       "summary": "Learn how urban and regional planning shapes places, communities and infrastructure.",
       "themes": [
         "Planning",
@@ -414,7 +424,10 @@
       "hardmodeLessons": 100,
       "games": 4,
       "cover": "assets/covers/PLAN121.webp",
-      "requires": "Atlas Cosmosis 4.4 or later"
+      "requires": "Atlas Cosmosis 4.4 or later",
+      "official": true,
+      "bytes": 402246,
+      "sha256": "5e6f91fa2ba2956702b8c4adee812fd9ac7206ec23d08d976fa30f48caa4350a"
     },
     {
       "id": "prism-nebula",

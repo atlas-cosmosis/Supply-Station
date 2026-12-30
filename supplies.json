@@ -96,8 +96,8 @@
     "official": true,
     "published": "2026-12-29T21:40:00Z",
     "updated": "2026-12-30T09:30:00Z",
-    "bytes": 1087407,
-    "sha256": "ebe71df66ca09a02befe4b51213281c7f3a4125e3903b04b195a3c304c271ee9",
+    "bytes": 1760145,
+    "sha256": "6c0aa79ad79a577434ee25c7b8573f56c856faa9c72d3a37b66b8032cd48501f",
     "audience": "Recommended 7+ · family choice",
     "summary": "A beginner friendly tour of space, the Solar System and safe skywatching.",
     "themes": [
@@ -111,7 +111,7 @@
     "games": 4,
     "cover": "assets/covers/ASTR101.webp",
     "safety": "Includes family friendly guidance for observing the Sun.",
-    "requires": "Atlas Cosmosis 4.5.6 or later"
+    "requires": "Atlas Cosmosis 4.5.7 or later"
   },
   {
     "id": "astro-hits",
@@ -168,9 +168,8 @@
     "minAge": "7+",
     "summary": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
     "file": "packages/expeditions/DINO101.zip",
-    "bytes": 2825693,
-    "sha256": "66f52019afe3feec2a224257869cd52ad87828dda6e4a24cbecdb1ea11b0040a",
-    "manifestSha256": "88bade65985f9cacf7211a8e4e13907d415b8a1927e09d70129479753703120f",
+    "bytes": 2826212,
+    "sha256": "c5843ccb78007a660c33ae28915c17074cb58415607ba59b574e4b7ba68bcd1c",
     "cover": "assets/covers/DINO101.webp",
     "description": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
     "license": "See DINO101/SOURCES_AND_LICENSES.txt for source and asset records.",
@@ -183,7 +182,8 @@
     "worlds": 8,
     "exploreLessons": 64,
     "hardmodeLessons": 64,
-    "games": 4
+    "games": 4,
+    "requires": "Atlas Cosmosis 4.5.7 or later"
   },
   {
     "id": "ecol101",
@@ -228,8 +228,10 @@
     "exploreLessons": 120,
     "hardmodeLessons": 120,
     "games": 5,
-    "requires": "Atlas Cosmosis 4.4 or later",
-    "cover": "assets/covers/ENVR111.webp"
+    "requires": "Atlas Cosmosis 4.5.7 or later",
+    "cover": "assets/covers/ENVR111.webp",
+    "bytes": 960768,
+    "sha256": "07dab27f17e9e714c0c032a326f076ccafb3e334c04320f34b5ab9bd28b2e104"
   },
   {
     "id": "event-horizon",
@@ -268,15 +270,16 @@
     "version": "1.0.2",
     "license": "CC BY-NC-SA 4.0",
     "file": "packages/expeditions/GEO101.zip",
-    "bytes": 1196940,
-    "sha256": "21583a7e10b3328df4eccd41aefd095784d04cfec556a51f00f31a7a488288c5",
+    "bytes": 1265689,
+    "sha256": "5335d42d5f51e2c1603d04de5011851ecf41530718b755cfd84220757f8996d9",
     "audience": "Recommended 7+ · family choice",
     "themes": [
       "Geography",
       "Maps",
       "Cultures"
     ],
-    "cover": "assets/covers/GEO101.webp"
+    "cover": "assets/covers/GEO101.webp",
+    "requires": "Atlas Cosmosis 4.5.7 or later"
   },
   {
     "id": "hydr311",
@@ -315,7 +318,20 @@
     "published": "2026-12-30T00:00:00Z",
     "updated": "2026-12-30T09:30:00Z",
     "cover": "assets/covers/INFR237.webp",
-    "requires": "Atlas Cosmosis 4.5.7 or later"
+    "requires": "Atlas Cosmosis 4.5.7 or later",
+    "bytes": 2155504,
+    "sha256": "fae73b21aeb4d95385845195e5a6fbfdcedca7770000690939ed51a8eb9548d8",
+    "audience": "Tertiary infrastructure and environmental studies",
+    "summary": "Explore how Australian communities deliver water, manage waste and prepare for floods.",
+    "themes": [
+      "Water infrastructure",
+      "Stormwater",
+      "Environmental compliance"
+    ],
+    "worlds": 10,
+    "exploreLessons": 100,
+    "hardmodeLessons": 100,
+    "games": 4
   },
   {
     "id": "mossy-moonbase",
