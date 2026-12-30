@@ -266,7 +266,7 @@
     "type": "expedition",
     "official": true,
     "title": "GEO101: World Geography & Cultures",
-    "description": "Recommended for ages 7+; parents and caregivers decide whether the course suits their learner. Explore 8 themed worlds with 64 Explore and 64 Deep Dive lessons, plus four exclusive learning games (CWN: World Desk, Trade Wind Runner, Atlas Quest, and Passport Sort). Requires Atlas Cosmosis 4.5.6 or later.",
+    "description": "Explore eight themed worlds through lessons on maps, landscapes, cultures and ways of understanding place. Includes four exclusive learning games.",
     "version": "1.0.3",
     "license": "CC BY-NC-SA 4.0",
     "file": "packages/expeditions/GEO101.zip",
@@ -279,7 +279,12 @@
       "Cultures"
     ],
     "cover": "assets/covers/GEO101.webp",
-    "requires": "Atlas Cosmosis 4.5.7 or later"
+    "requires": "Atlas Cosmosis 4.5.7 or later",
+    "summary": "Explore geography, mapping, landscapes and cultures across eight themed worlds.",
+    "worlds": 8,
+    "exploreLessons": 64,
+    "hardmodeLessons": 64,
+    "games": 4
   },
   {
     "id": "hydr311",
