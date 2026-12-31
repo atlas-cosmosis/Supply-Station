@@ -172,7 +172,7 @@
       "type": "expedition",
       "title": "Dinosaurs, Fossils & Deep Time",
       "description": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
-      "version": "1.0.4",
+      "version": "1.0.5",
       "license": "See DINO101/SOURCES_AND_LICENSES.txt for source and asset records.",
       "file": "packages/expeditions/DINO101.zip",
       "audience": "Recommended 7+ · family choice",
@@ -189,8 +189,8 @@
       "cover": "assets/covers/DINO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 3494662,
-      "sha256": "476f40f208761d36f484a566dba632374e748ef96683173fadec7d576d4f3208"
+      "bytes": 3459455,
+      "sha256": "ff39d87e575e78abb3e045c3249eb80900b45f2ede0a47689ea2dcab64099611"
     },
     {
       "id": "ecol101",
