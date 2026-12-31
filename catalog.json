@@ -172,7 +172,7 @@
       "type": "expedition",
       "title": "Dinosaurs, Fossils & Deep Time",
       "description": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
-      "version": "1.0.5",
+      "version": "1.0.7",
       "license": "See DINO101/SOURCES_AND_LICENSES.txt for source and asset records.",
       "file": "packages/expeditions/DINO101.zip",
       "audience": "Recommended 7+ · family choice",
@@ -189,8 +189,8 @@
       "cover": "assets/covers/DINO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 3459455,
-      "sha256": "ff39d87e575e78abb3e045c3249eb80900b45f2ede0a47689ea2dcab64099611"
+      "bytes": 3465268,
+      "sha256": "bba7b4469cb8e74418abd996002d828c435e6c4c0e7b28da11ad8f27fcf6b162"
     },
     {
       "id": "ecol101",
@@ -304,11 +304,11 @@
       "type": "expedition",
       "title": "HYDR311: Basin to Coast",
       "description": "Trace catchment hydrology and coastal systems across 12 worlds, 120 Base and 120 Hardmode lessons, and five exclusive games (Basin Run, Catchment Commander, Coastal Commander, Cosmos Weather, and Dig Deep). Requires Atlas Cosmosis 4.4 or later.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Educational hydrology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/HYDR311.zip",
       "published": "2026-12-27T07:05:00Z",
-      "updated": "2026-12-31T02:00:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "summary": "Follow water through catchments, rivers and coastal systems.",
       "themes": [
         "Hydrology",
@@ -322,8 +322,8 @@
       "cover": "assets/covers/HYDR311.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
       "official": true,
-      "bytes": 596888,
-      "sha256": "6b79afc132a9fd535b5867b227c9962b5148de4063516f462fd8034f148bb9f7"
+      "bytes": 597990,
+      "sha256": "0a2508b979e0749dfcb0c2a6e1d9f62c9b166f12f3ad375f381496edde4450c6"
     },
     {
       "id": "infr237",
