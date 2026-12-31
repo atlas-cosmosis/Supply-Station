@@ -330,11 +330,11 @@
       "type": "expedition",
       "title": "INFR237: Local Environmental Infrastructure",
       "description": "Explore 10 themed worlds across 100 Explore and 100 Hardmode lessons, plus four exclusive games covering water, wastewater, stormwater, waste, environmental regulation and community resilience. Requires Atlas Cosmosis 4.5.7 or later.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "license": "Personal educational use within Atlas Cosmosis; see SOURCES_AND_LICENSES.txt in the package.",
       "file": "packages/expeditions/INFR237.zip",
       "published": "2026-12-30T00:00:00Z",
-      "updated": "2026-12-30T09:30:00Z",
+      "updated": "2027-01-01T00:00:00Z",
       "audience": "Tertiary infrastructure and environmental studies",
       "summary": "Explore how Australian communities deliver water, manage waste and prepare for floods.",
       "themes": [
@@ -349,8 +349,8 @@
       "cover": "assets/covers/INFR237.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 2626862,
-      "sha256": "204991c351948bb495a2df5b62d26565c8bf0a2ce088b421ce251480ed5fa199"
+      "bytes": 2626948,
+      "sha256": "33ab02e1419e7768f360e07ef2aa2a2e437676be2ff8f90a661b281a6383a46f"
     },
     {
       "id": "medi101",
