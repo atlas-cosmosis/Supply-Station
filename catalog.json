@@ -171,7 +171,7 @@
       "type": "expedition",
       "title": "Dinosaurs, Fossils & Deep Time",
       "description": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
-      "version": "1.0.2",
+      "version": "1.0.4",
       "license": "See DINO101/SOURCES_AND_LICENSES.txt for source and asset records.",
       "file": "packages/expeditions/DINO101.zip",
       "audience": "Recommended 7+ · family choice",
@@ -188,8 +188,8 @@
       "cover": "assets/covers/DINO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 2826212,
-      "sha256": "c5843ccb78007a660c33ae28915c17074cb58415607ba59b574e4b7ba68bcd1c"
+      "bytes": 3494662,
+      "sha256": "476f40f208761d36f484a566dba632374e748ef96683173fadec7d576d4f3208"
     },
     {
       "id": "ecol101",
@@ -276,7 +276,7 @@
       "type": "expedition",
       "title": "GEO101: World Geography & Cultures",
       "description": "Explore eight themed worlds through lessons on maps, landscapes, cultures and ways of understanding place. Includes four exclusive learning games.",
-      "version": "1.0.3",
+      "version": "1.0.5",
       "license": "CC BY-NC-SA 4.0",
       "file": "packages/expeditions/GEO101.zip",
       "audience": "Recommended 7+ · family choice",
@@ -293,8 +293,8 @@
       "cover": "assets/covers/GEO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 1265940,
-      "sha256": "3921f1c18770074ff5045ed24a1c259b7322ac15da0503f69239ed1472cd570a"
+      "bytes": 1513721,
+      "sha256": "accb846c9d6d79fc02764829bf17a3f55f941b10cf9f63ef11bf878614e8260f"
     },
     {
       "id": "hydr311",
@@ -327,7 +327,7 @@
       "type": "expedition",
       "title": "INFR237: Local Environmental Infrastructure",
       "description": "Explore 10 themed worlds across 100 Explore and 100 Hardmode lessons, plus four exclusive games covering water, wastewater, stormwater, waste, environmental regulation and community resilience. Requires Atlas Cosmosis 4.5.7 or later.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "Personal educational use within Atlas Cosmosis; see SOURCES_AND_LICENSES.txt in the package.",
       "file": "packages/expeditions/INFR237.zip",
       "published": "2026-12-30T00:00:00Z",
@@ -345,8 +345,9 @@
       "games": 4,
       "cover": "assets/covers/INFR237.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
-      "bytes": 2155504,
-      "sha256": "fae73b21aeb4d95385845195e5a6fbfdcedca7770000690939ed51a8eb9548d8"
+      "official": true,
+      "bytes": 2626862,
+      "sha256": "204991c351948bb495a2df5b62d26565c8bf0a2ce088b421ce251480ed5fa199"
     },
     {
       "id": "mossy-moonbase",
