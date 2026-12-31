@@ -137,6 +137,9 @@ def build(root=ROOT):
                 require(len(data) == entry['bytes'], 'Multipart package size mismatch: ' + name)
             if 'sha256' in entry:
                 require(hashlib.sha256(data).hexdigest() == entry['sha256'], 'Multipart package SHA-256 mismatch: ' + name)
+            require(local.is_file() and local.stat().st_size == len(data)
+                    and hashlib.sha256(local.read_bytes()).digest() == hashlib.sha256(data).digest(),
+                    'Direct ZIP differs from the multipart expedition: ' + name)
             verify_expedition(io.BytesIO(data), ident, entry['version'])
             local_bytes, local_digest = len(data), hashlib.sha256(data).hexdigest()
         else:

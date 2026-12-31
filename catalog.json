@@ -6,11 +6,11 @@
       "type": "expedition",
       "title": "ANAT101: Intro to Human Anatomy",
       "description": "First-year university human anatomy and physiology across 12 anatomical systems, 120 Base and 120 Hardmode lessons, 3D BodyParts3D models, and five exclusive games (Dr. Cosmos: Surgical Precision, Microcosmos, Skeleton Assembly, Neural Override, and Body in Crisis). Note: Contains educational anatomical nudity in scientific diagrams and 3D models. Requires Atlas Cosmosis 4.4 or later.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "OpenStax Anatomy and Physiology 2e (CC BY-NC-SA 4.0) and BodyParts3D (CC BY-SA 2.1 Japan / CC BY 4.0).",
       "file": "packages/expeditions/ANAT101.zip",
       "published": "2026-12-26T00:00:00Z",
-      "updated": "2026-12-30T00:00:00Z",
+      "updated": "2026-12-31T02:00:00Z",
       "audience": "First year university",
       "summary": "A structured introduction to human anatomy and physiology, with interactive models and practice.",
       "themes": [
@@ -24,70 +24,71 @@
       "games": 5,
       "cover": "assets/covers/ANAT101.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
+      "official": true,
       "parts": [
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-00",
           "bytes": 4194304,
-          "sha256": "0e1dab0b334c9cd8f3d3ab344e1668607e58f9ed2b32c751ecea1a4f7f57e281"
+          "sha256": "9a76c527a6cd9150d4af505f591bfe802b9e1061983d26efad8ce09e48ec6e36"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-01",
           "bytes": 4194304,
-          "sha256": "1d4beb425fc855cc5e417ffabcf32aa2006fe50355eeced555af5896e13cd7ee"
+          "sha256": "286d0ab1698615c60a4db5ad09c878a713d99c453e968dbf7eb33cb08f95d314"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-02",
           "bytes": 4194304,
-          "sha256": "c2d6135e4991e78d38d591d80946805e4f3f6a47a04a89089736999310aeb148"
+          "sha256": "f6a1d87187a7c88dbf2078d13cb3f4e99a528f8ecf1218b461e19ed19dc830de"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-03",
           "bytes": 4194304,
-          "sha256": "34f72bd09c1d55f4fe2fc3a953f63d0c927b581dddbdc77c538d53d2622f0380"
+          "sha256": "57b425fd7ffcbe913e1f2cb44680f47f0ab6151a472454aff1ca1a11fc210dca"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-04",
           "bytes": 4194304,
-          "sha256": "addbe2c4a335881e081f7fdc9bd23bc846d6032d7c517b80e966b89ba8826e7d"
+          "sha256": "39b05e4858d27b94a84c71f33ce499753302b8a67535995fc456910e2b1db147"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-05",
           "bytes": 4194304,
-          "sha256": "2cc70c27c80da7791afcef3aa1314e7d44be58d8cc11aa2d9bad765179d35026"
+          "sha256": "aaae6bc338d181418d3fb7d445a6e521e7be6a4b8aa343ddb2794caffc5d1b0c"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-06",
           "bytes": 4194304,
-          "sha256": "07ef88e71855340d050e52572f122d5112fa064cf62ffba9e5a442f586263274"
+          "sha256": "bf1d1c8a3c8970278d3488b8a846a35cce4b0e514afe9b102c53f3a8ddc8f1dd"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-07",
           "bytes": 4194304,
-          "sha256": "ae5c57c6c811c045c80b13568be2b983ccf9d5233e6894af86c4373d9e1a0d23"
+          "sha256": "ab77ccb65f40c0df89baa54059ef75e27890c758fafae3cf68e9bc0ee2e9416e"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-08",
           "bytes": 4194304,
-          "sha256": "f88ee5f2f1e72ffc8350d9d8f06fe54f861b953e3c0b872e2ad80dda7049dd83"
+          "sha256": "a95c494966c06c982f354fb9cede2e337c245a33b81bfab78930ecda5946fb28"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-09",
           "bytes": 4194304,
-          "sha256": "151590969a96f855cdfede87a165a770271bfeaa7169676da93a18121bc08a74"
+          "sha256": "27bc84668299bb5e9ef42d9cd7eca61c2a004276927e2c8efcde3d9227ab8094"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-10",
           "bytes": 4194304,
-          "sha256": "f2fc1fbb51e2a381feb16f06fa56e3e388a13b802c8534415bcd80e76f9aa4c8"
+          "sha256": "2270046b93a26f91acd659470463be9ef41c2cabdf852754d0f2de71bd277b06"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-11",
-          "bytes": 944978,
-          "sha256": "e477c34431202a2688ce4ee32827b014864babc1078c6b60de3d8c81f7d67a7b"
+          "bytes": 949950,
+          "sha256": "24696e31da54d290cb58fbb84eb40e9c4381822a62cf3442f5eb765c51b01f19"
         }
       ],
-      "bytes": 47082322,
-      "sha256": "7d76179ae75076c2293c4967865f50c9825f04d038b1b92456c6b32879c67b0b"
+      "bytes": 47087294,
+      "sha256": "fba130f048652d848bc88f49281d616001fe820eb765d3a9a12ab93aba7f9954"
     },
     {
       "id": "astr101",
@@ -196,11 +197,11 @@
       "type": "expedition",
       "title": "ECOL101: Living Systems & Ecology",
       "description": "Explore 12 ecological worlds across 120 Base and 120 Hardmode lessons with Emerald SVG lesson schematics and four exclusive games (Canopy Web, Cosmos Ecology News, Field Audit, and Pollinator Rush). Requires Atlas Cosmosis 4.4 or later.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Educational ecology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/ECOL101.zip",
       "published": "2026-12-27T07:05:00Z",
-      "updated": "2026-12-30T00:00:00Z",
+      "updated": "2026-12-31T02:00:00Z",
       "summary": "Explore ecological systems, species relationships and environmental field practice.",
       "themes": [
         "Ecology",
@@ -213,19 +214,20 @@
       "games": 4,
       "cover": "assets/covers/ECOL101.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
-      "bytes": 471234,
-      "sha256": "6c83d81a47c6004ddd73338c47a2e264b1f24f1279b0601333bd9a37599598fe"
+      "official": true,
+      "bytes": 473063,
+      "sha256": "830ecb76d127bbec19cdb64034f48bcfc686024bfe1eae70e355d05416307b5b"
     },
     {
       "id": "envr111",
       "type": "expedition",
       "title": "ENVR111: Planet Under Pressure",
       "description": "Investigate environmental systems and climate challenges across 12 worlds, 120 Base and 120 Hardmode lessons, and five exclusive games (Carbon Corridor, Cosmos World News, Greenwash Detector, Offset Syndicate, and Trophic Pulse). Requires Atlas Cosmosis 4.4 or later.",
-      "version": "4.4.2",
+      "version": "4.4.3",
       "license": "Educational environmental science curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/ENVR111.zip",
       "published": "2026-12-27T07:05:00Z",
-      "updated": "2026-12-30T09:30:00Z",
+      "updated": "2026-12-31T02:00:00Z",
       "summary": "Investigate environmental systems, climate challenges and sustainability decisions.",
       "themes": [
         "Environment",
@@ -238,8 +240,9 @@
       "games": 5,
       "cover": "assets/covers/ENVR111.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
-      "bytes": 960768,
-      "sha256": "07dab27f17e9e714c0c032a326f076ccafb3e334c04320f34b5ab9bd28b2e104"
+      "official": true,
+      "bytes": 960658,
+      "sha256": "9f812e183a038a9844d2cce1aa4e0bf4ab4ff006f23fa24713f68e8c91c59991"
     },
     {
       "id": "event-horizon",
@@ -301,11 +304,11 @@
       "type": "expedition",
       "title": "HYDR311: Basin to Coast",
       "description": "Trace catchment hydrology and coastal systems across 12 worlds, 120 Base and 120 Hardmode lessons, and five exclusive games (Basin Run, Catchment Commander, Coastal Commander, Cosmos Weather, and Dig Deep). Requires Atlas Cosmosis 4.4 or later.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Educational hydrology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/HYDR311.zip",
       "published": "2026-12-27T07:05:00Z",
-      "updated": "2026-12-30T03:00:00Z",
+      "updated": "2026-12-31T02:00:00Z",
       "summary": "Follow water through catchments, rivers and coastal systems.",
       "themes": [
         "Hydrology",
@@ -319,8 +322,8 @@
       "cover": "assets/covers/HYDR311.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
       "official": true,
-      "bytes": 594695,
-      "sha256": "6c9016adcde454452a546dd561b7683f657b5bf1e978ded639af188329add0e5"
+      "bytes": 596888,
+      "sha256": "6b79afc132a9fd535b5867b227c9962b5148de4063516f462fd8034f148bb9f7"
     },
     {
       "id": "infr237",
@@ -348,6 +351,27 @@
       "official": true,
       "bytes": 2626862,
       "sha256": "204991c351948bb495a2df5b62d26565c8bf0a2ce088b421ce251480ed5fa199"
+    },
+    {
+      "id": "medi101",
+      "type": "expedition",
+      "title": "MEDI101: Intro Media Literacy",
+      "description": "Media literacy for ages 13 and up, with eight worlds, 128 lessons across Explore and Deep Dive, and four verification and media analysis games.",
+      "version": "1.0.0",
+      "license": "Original Atlas Cosmosis materials. See SOURCES_AND_LICENSES.txt for credits.",
+      "file": "packages/expeditions/MEDI101.zip",
+      "published": "2026-12-31T02:00:00Z",
+      "updated": "2026-12-31T02:00:00Z",
+      "audience": "13+",
+      "worlds": 8,
+      "exploreLessons": 64,
+      "hardmodeLessons": 64,
+      "games": 4,
+      "cover": "assets/covers/MEDI101.webp",
+      "requires": "Atlas Cosmosis 4.5.8 or later",
+      "official": true,
+      "bytes": 3852648,
+      "sha256": "e89324f503e2bcd90eafefe32bb2f72bbd1803aa166749e1fe8e8d9f2563d27b"
     },
     {
       "id": "mossy-moonbase",
@@ -414,11 +438,11 @@
       "type": "expedition",
       "title": "PLAN121: Intro to Planning",
       "description": "Study urban and regional planning across 10 worlds, 100 Base and 100 Hardmode lessons, and four exclusive games (Cosmos Town Planner, CWN Civic Desk, DA Desk Audit, and Transit Rush). Requires Atlas Cosmosis 4.4 or later.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "Educational urban and regional planning curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/PLAN121.zip",
       "published": "2026-12-27T07:05:00Z",
-      "updated": "2026-12-30T03:00:00Z",
+      "updated": "2026-12-31T02:00:00Z",
       "summary": "Learn how urban and regional planning shapes places, communities and infrastructure.",
       "themes": [
         "Planning",
@@ -432,8 +456,8 @@
       "cover": "assets/covers/PLAN121.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
       "official": true,
-      "bytes": 402246,
-      "sha256": "5e6f91fa2ba2956702b8c4adee812fd9ac7206ec23d08d976fa30f48caa4350a"
+      "bytes": 404407,
+      "sha256": "996844d781cb5bce0176b4b9c37c0ad0cdac38226b7d126cd84474eef8717bbd"
     },
     {
       "id": "prism-nebula",
