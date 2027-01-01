@@ -29,66 +29,66 @@
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-00",
           "bytes": 4194304,
-          "sha256": "9a76c527a6cd9150d4af505f591bfe802b9e1061983d26efad8ce09e48ec6e36"
+          "sha256": "cbdae03d05919aaf4e2f917ba06ca59d75e0d3c71a9f8c98339221e12cd4f462"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-01",
           "bytes": 4194304,
-          "sha256": "286d0ab1698615c60a4db5ad09c878a713d99c453e968dbf7eb33cb08f95d314"
+          "sha256": "6c9fb29758e8b56649210afaf72202cdb7ef9b404440f77ce71c6352d346a063"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-02",
           "bytes": 4194304,
-          "sha256": "f6a1d87187a7c88dbf2078d13cb3f4e99a528f8ecf1218b461e19ed19dc830de"
+          "sha256": "03c8a343fbd853a4b3a01321365ee3079ac8580736fb130460201ad532860f56"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-03",
           "bytes": 4194304,
-          "sha256": "57b425fd7ffcbe913e1f2cb44680f47f0ab6151a472454aff1ca1a11fc210dca"
+          "sha256": "72a255fdcda16435f19d470fc43f10cc9462f3cb3826342770719390defda0c6"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-04",
           "bytes": 4194304,
-          "sha256": "39b05e4858d27b94a84c71f33ce499753302b8a67535995fc456910e2b1db147"
+          "sha256": "6163de43f496cf639a342a3d68963af2b733d9c6826316a05950c0474870b118"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-05",
           "bytes": 4194304,
-          "sha256": "aaae6bc338d181418d3fb7d445a6e521e7be6a4b8aa343ddb2794caffc5d1b0c"
+          "sha256": "3e56dcc8501eb2bd191e0d08ff1a83bd4a0823eaa8df8421c6db354e2873b325"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-06",
           "bytes": 4194304,
-          "sha256": "bf1d1c8a3c8970278d3488b8a846a35cce4b0e514afe9b102c53f3a8ddc8f1dd"
+          "sha256": "fb1c1491fe5e7a69643639135a9e578c36acf93d2b18f2325f75ca8870e98e15"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-07",
           "bytes": 4194304,
-          "sha256": "ab77ccb65f40c0df89baa54059ef75e27890c758fafae3cf68e9bc0ee2e9416e"
+          "sha256": "ab8dade4d1873e51e64c49c37b62ad39ada7b173158169c1b5b761d2a79b7e8e"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-08",
           "bytes": 4194304,
-          "sha256": "a95c494966c06c982f354fb9cede2e337c245a33b81bfab78930ecda5946fb28"
+          "sha256": "6d03db84324bcad591565d7fe0e59eab184376345865790d6ea574b5fc4afd85"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-09",
           "bytes": 4194304,
-          "sha256": "27bc84668299bb5e9ef42d9cd7eca61c2a004276927e2c8efcde3d9227ab8094"
+          "sha256": "406376431a1e4ed7eef5f9c222469f916903508901ca03c580a4986aef77592c"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-10",
           "bytes": 4194304,
-          "sha256": "2270046b93a26f91acd659470463be9ef41c2cabdf852754d0f2de71bd277b06"
+          "sha256": "d6654de8f770ecacbf72a63a0cb0c8376434daf15334d1a4c00e92dee867dd26"
         },
         {
           "file": "packages/expeditions/parts/ANAT101.zip.part-11",
-          "bytes": 949950,
-          "sha256": "24696e31da54d290cb58fbb84eb40e9c4381822a62cf3442f5eb765c51b01f19"
+          "bytes": 947576,
+          "sha256": "5fbdba43fbea9e8c6d45b76fd5cb08f177423498ab2ac1ee9ad7258789f5dd6a"
         }
       ],
-      "bytes": 47087294,
-      "sha256": "fba130f048652d848bc88f49281d616001fe820eb765d3a9a12ab93aba7f9954"
+      "bytes": 47084920,
+      "sha256": "51283968a0a574ba95e7829a368ae75f6bee180dd1c077f87281e7b57945a23c"
     },
     {
       "id": "astr101",
@@ -115,8 +115,8 @@
       "safety": "Includes family friendly guidance for observing the Sun.",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 1760145,
-      "sha256": "6c0aa79ad79a577434ee25c7b8573f56c856faa9c72d3a37b66b8032cd48501f"
+      "bytes": 1760370,
+      "sha256": "a8e2a9da5045863e5931d6312e0cd874b4e0de1f135939a1359c0b383a667c34"
     },
     {
       "id": "astro-hits",
@@ -189,8 +189,8 @@
       "cover": "assets/covers/DINO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 3465268,
-      "sha256": "bba7b4469cb8e74418abd996002d828c435e6c4c0e7b28da11ad8f27fcf6b162"
+      "bytes": 3466673,
+      "sha256": "41bacba246c1a0212f755c42479fdd0eb4cd50e993bb84087cf0d4958087b1e4"
     },
     {
       "id": "ecol101",
@@ -215,8 +215,8 @@
       "cover": "assets/covers/ECOL101.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
       "official": true,
-      "bytes": 473063,
-      "sha256": "830ecb76d127bbec19cdb64034f48bcfc686024bfe1eae70e355d05416307b5b"
+      "bytes": 473242,
+      "sha256": "972db2e3f9ed2590b49ec6681ad99f52245418646da8fea630197c82031b0b4c"
     },
     {
       "id": "envr111",
@@ -241,8 +241,8 @@
       "cover": "assets/covers/ENVR111.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 960658,
-      "sha256": "9f812e183a038a9844d2cce1aa4e0bf4ab4ff006f23fa24713f68e8c91c59991"
+      "bytes": 960830,
+      "sha256": "4b86c9457eaedd5bfeca18ac8f6bcc1ecf681660249c82d7fedcdade29adbe8c"
     },
     {
       "id": "event-horizon",
@@ -279,7 +279,7 @@
       "type": "expedition",
       "title": "GEO101: World Geography & Cultures",
       "description": "Explore eight themed worlds through lessons on maps, landscapes, cultures and ways of understanding place. Includes four exclusive learning games.",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "license": "CC BY-NC-SA 4.0",
       "file": "packages/expeditions/GEO101.zip",
       "audience": "Recommended 7+ · family choice",
@@ -296,8 +296,8 @@
       "cover": "assets/covers/GEO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 1513721,
-      "sha256": "accb846c9d6d79fc02764829bf17a3f55f941b10cf9f63ef11bf878614e8260f"
+      "bytes": 1518468,
+      "sha256": "6966363793d2b0d744819d09f3ee90bcaef45af88d6a58a91279e8fe4366e24b"
     },
     {
       "id": "hydr311",
@@ -322,8 +322,8 @@
       "cover": "assets/covers/HYDR311.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
       "official": true,
-      "bytes": 597990,
-      "sha256": "0a2508b979e0749dfcb0c2a6e1d9f62c9b166f12f3ad375f381496edde4450c6"
+      "bytes": 597203,
+      "sha256": "cf07a74e303a050e03be6bda8d01b033119b6998af358881c3adf1088eeb57c8"
     },
     {
       "id": "infr237",
@@ -349,8 +349,8 @@
       "cover": "assets/covers/INFR237.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 2626948,
-      "sha256": "33ab02e1419e7768f360e07ef2aa2a2e437676be2ff8f90a661b281a6383a46f"
+      "bytes": 2629392,
+      "sha256": "8cfd5e5ef16efc69409f2433921ebd1214b20a35b71d9cf8230534dd51adfe6d"
     },
     {
       "id": "medi101",
@@ -370,8 +370,8 @@
       "cover": "assets/covers/MEDI101.webp",
       "requires": "Atlas Cosmosis 4.5.8 or later",
       "official": true,
-      "bytes": 3852648,
-      "sha256": "e89324f503e2bcd90eafefe32bb2f72bbd1803aa166749e1fe8e8d9f2563d27b"
+      "bytes": 3853072,
+      "sha256": "5d73c8f483252b17a4e217a199793e7f3fe31a9abf2c601c94b5802a235280f5"
     },
     {
       "id": "mossy-moonbase",
@@ -456,8 +456,8 @@
       "cover": "assets/covers/PLAN121.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
       "official": true,
-      "bytes": 404407,
-      "sha256": "996844d781cb5bce0176b4b9c37c0ad0cdac38226b7d126cd84474eef8717bbd"
+      "bytes": 404640,
+      "sha256": "2910409854a936280fa7c2c977b0113c82a44b1e0fdd7c5c10cfb7438cfc3b46"
     },
     {
       "id": "prism-nebula",
