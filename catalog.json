@@ -172,7 +172,7 @@
       "type": "expedition",
       "title": "Dinosaurs, Fossils & Deep Time",
       "description": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "license": "See DINO101/SOURCES_AND_LICENSES.txt for source and asset records.",
       "file": "packages/expeditions/DINO101.zip",
       "audience": "Recommended 7+ · family choice",
@@ -189,8 +189,8 @@
       "cover": "assets/covers/DINO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 3468086,
-      "sha256": "d7c6635437b542703ae409fd573a549be6ad351c63cf1809ceef639ea5324ff2"
+      "bytes": 3486945,
+      "sha256": "a125c13b927cc195cb2a537f63535344cd5b48c1a849105a3d48d81207d11743"
     },
     {
       "id": "ecol101",
@@ -279,7 +279,7 @@
       "type": "expedition",
       "title": "GEO101: World Geography & Cultures",
       "description": "Explore eight themed worlds through lessons on maps, landscapes, cultures and ways of understanding place. Includes four exclusive learning games.",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "license": "CC BY-NC-SA 4.0",
       "file": "packages/expeditions/GEO101.zip",
       "audience": "Recommended 7+ · family choice",
@@ -296,8 +296,8 @@
       "cover": "assets/covers/GEO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 1518468,
-      "sha256": "6966363793d2b0d744819d09f3ee90bcaef45af88d6a58a91279e8fe4366e24b"
+      "bytes": 1768054,
+      "sha256": "c12f3fab687ad74a871e664ed1ab78dba15c20bf7128e305fbf29f16e7435d5e"
     },
     {
       "id": "hydr311",
