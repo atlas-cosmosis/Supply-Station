@@ -172,7 +172,7 @@
       "type": "expedition",
       "title": "Dinosaurs, Fossils & Deep Time",
       "description": "Explore deep time, fossils, shifting continents, Australian dinosaurs, ancient skies and seas, and mass extinction across 8 worlds and 4 exclusive games.",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "license": "See DINO101/SOURCES_AND_LICENSES.txt for source and asset records.",
       "file": "packages/expeditions/DINO101.zip",
       "audience": "Recommended 7+ · family choice",
@@ -189,8 +189,8 @@
       "cover": "assets/covers/DINO101.webp",
       "requires": "Atlas Cosmosis 4.5.7 or later",
       "official": true,
-      "bytes": 3466673,
-      "sha256": "41bacba246c1a0212f755c42479fdd0eb4cd50e993bb84087cf0d4958087b1e4"
+      "bytes": 3468086,
+      "sha256": "d7c6635437b542703ae409fd573a549be6ad351c63cf1809ceef639ea5324ff2"
     },
     {
       "id": "ecol101",
@@ -304,7 +304,7 @@
       "type": "expedition",
       "title": "HYDR311: Basin to Coast",
       "description": "Trace catchment hydrology and coastal systems across 12 worlds, 120 Base and 120 Hardmode lessons, and five exclusive games (Basin Run, Catchment Commander, Coastal Commander, Cosmos Weather, and Dig Deep). Requires Atlas Cosmosis 4.4 or later.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "license": "Educational hydrology curriculum for personal use in Atlas Cosmosis (see SOURCES_AND_LICENSES.txt inside package).",
       "file": "packages/expeditions/HYDR311.zip",
       "published": "2026-12-27T07:05:00Z",
@@ -322,8 +322,8 @@
       "cover": "assets/covers/HYDR311.webp",
       "requires": "Atlas Cosmosis 4.4 or later",
       "official": true,
-      "bytes": 597203,
-      "sha256": "cf07a74e303a050e03be6bda8d01b033119b6998af358881c3adf1088eeb57c8"
+      "bytes": 597833,
+      "sha256": "bf0f1bf13a59cb13c615e2712b46241a5eb97d6c251344097de531e6379591a8"
     },
     {
       "id": "infr237",
