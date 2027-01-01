@@ -1,0 +1,23 @@
+name: Assemble verified ANAT101 release archive
+on:
+  push:
+    branches: ["release-prep/4.6.2c-anat-archive"]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Concatenate checked release parts
+        run: |
+          set -euo pipefail
+          cat packages/expeditions/parts/ANAT101.zip.part-{00..11} > 'packages/expeditions/ANAT101.zip'
+          test "$(wc -c < 'packages/expeditions/ANAT101.zip')" = '47084920'
+          echo '51283968a0a574ba95e7829a368ae75f6bee180dd1c077f87281e7b57945a23c  packages/expeditions/ANAT101.zip' | sha256sum -c
+          test "$(git hash-object 'packages/expeditions/ANAT101.zip')" = 'c692b189852a7b251f2ca5ca08746075860b339e'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 'packages/expeditions/ANAT101.zip'
+          git commit -m 'Assemble verified ANAT101 archive from parts'
+          git push origin HEAD:refs/heads/release-prep/4.6.2c-anat-archive
